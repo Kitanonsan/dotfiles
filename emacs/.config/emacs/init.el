@@ -112,7 +112,7 @@
 (use-package dirvish
   :init (dirvish-override-dired-mode)
   :bind (:map dirvish-mode-map
-	      (";"   . dired-up-directory)
+	      ("M-,"   . dired-up-directory)
 	      ("TAB" . dirvish-subtree-toggle)
 	      ("M-f" . dirvish-history-go-forward)
 	      ("M-b" . dirvish-history-go-backward))
