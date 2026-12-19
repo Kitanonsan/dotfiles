@@ -11,3 +11,11 @@
 # ridden in every subshell.
 
 test -s ~/.alias && . ~/.alias || true
+
+# Custom Bash prompt
+# Format: user@hostname directory [git branch] $
+PS1='\[\e[1;36m\]\u\[\e[0m\]'
+PS1+='\[\e[1m\]@\[\e[1;35m\]\h\[\e[0m\] '
+PS1+='\[\e[1;32m\]\w\[\e[0m\] '
+PS1+='$(branch=$(git symbolic-ref --short HEAD 2>/dev/null); [[ -n $branch ]] && printf "\[\e[1;31m\][%s]\[\e[0m\] " "$branch")'
+PS1+='\[\e[1m\]\$\[\e[0m\] '
