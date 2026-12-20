@@ -51,8 +51,10 @@
 # # Just for example:
 # resize-overlay-duration = 4s 200ms
 
-theme = Modus Vivendi 
+theme = GitHub Dark High Contrast 
 font-family = "Geist Mono"
 font-size = 11 
+cursor-style = block
 cursor-style-blink = false
+shell-integration-features = no-cursor
 maximize = true
