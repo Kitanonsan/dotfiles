@@ -548,7 +548,6 @@
   ("C-c R". rainbow-delimiters-mode))
 
 (use-package smartparens
-  :hook (prog-mode)
   :bind
   ("C-c S" . smartparens-mode)
   :config

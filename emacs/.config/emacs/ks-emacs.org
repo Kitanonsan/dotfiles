@@ -761,7 +761,6 @@ optional: rassumfrassum - https://github.com/joaotavora/rassumfrassum (install w
 #+begin_src emacs-lisp
 
   (use-package smartparens
-    :hook (prog-mode)
     :bind
     ("C-c S" . smartparens-mode)
     :config
