@@ -19,3 +19,7 @@ PS1+='\[\e[1m\]@\[\e[1;35m\]\h\[\e[0m\] '
 PS1+='\[\e[1;32m\]\w\[\e[0m\] '
 PS1+='$(branch=$(git symbolic-ref --short HEAD 2>/dev/null); [[ -n $branch ]] && printf "\[\e[1;31m\][%s]\[\e[0m\] " "$branch")'
 PS1+='\[\e[1m\]\$\[\e[0m\] '
+
+export NVM_DIR="$HOME/.config/nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
