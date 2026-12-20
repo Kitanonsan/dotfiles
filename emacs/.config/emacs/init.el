@@ -78,14 +78,15 @@
 	  (bg-line-number-active unspecified)
 	  (border-mode-line-active unspecified)
 	  (border-mode-line-inactive unspecified)
+	  (cursor fg-main)
 	  (fringe unspecified)
 	  (fg-region unspecified)
 	  (bg-tab-other bg-tab-bar))))
 
-(load-theme 'modus-operandi t)
+(load-theme 'modus-vivendi t)
 
 (when (daemonp)
-  (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-operandi))))
+  (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-vivendi))))
 
 (use-package doom-modeline
   :init (doom-modeline-mode 1)
@@ -393,7 +394,7 @@
   :after (org)
   :hook (org-mode . org-superstar-mode)
   :config
-  (setq org-superstar-headline-bullets-list '(" " "•" "◦" "‣" "·"))
+  (setq org-superstar-headline-bullets-list '("◉" "•" "◦" "‣" "·"))
   (setq org-superstar-cycle-headline-bullets -2))
 
 (use-package visual-fill-column
