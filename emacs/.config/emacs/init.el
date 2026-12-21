@@ -83,10 +83,10 @@
 	  (fg-region unspecified)
 	  (bg-tab-other bg-tab-bar))))
 
-(load-theme 'modus-vivendi t)
+(load-theme 'modus-operandi t)
 
 (when (daemonp)
-  (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-vivendi))))
+  (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-operandi))))
 
 (use-package doom-modeline
   :init (doom-modeline-mode 1)
@@ -548,6 +548,7 @@
   ("C-c R". rainbow-delimiters-mode))
 
 (use-package smartparens
+  :hook (prog-mode)
   :bind
   ("C-c S" . smartparens-mode)
   :config
@@ -673,7 +674,6 @@
   (setq evil-want-fine-undo t)
   (setq evil-want-C-u-scroll t)
   (setq evil-want-C-i-jump nil)
-  (setq evil-insert-state-cursor nil)
   (setq evil-operator-state-cursor nil)
   (setq evil-respect-visual-line-mode t) 
   :config

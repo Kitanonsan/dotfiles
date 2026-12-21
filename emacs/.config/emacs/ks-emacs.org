@@ -134,10 +134,10 @@ Symbols Nerd Font - https://www.nerdfonts.com/font-downloads
   	  (fg-region unspecified)
   	  (bg-tab-other bg-tab-bar))))
 
-  (load-theme 'modus-vivendi t)
+  (load-theme 'modus-operandi t)
 
   (when (daemonp)
-    (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-vivendi))))
+    (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-operandi))))
 
 #+end_src
 ** Modeline
@@ -761,6 +761,7 @@ optional: rassumfrassum - https://github.com/joaotavora/rassumfrassum (install w
 #+begin_src emacs-lisp
 
   (use-package smartparens
+    :hook (prog-mode)
     :bind
     ("C-c S" . smartparens-mode)
     :config
@@ -941,7 +942,6 @@ required: ripgrep - https://github.com/BurntSushi/ripgrep
     (setq evil-want-fine-undo t)
     (setq evil-want-C-u-scroll t)
     (setq evil-want-C-i-jump nil)
-    (setq evil-insert-state-cursor nil)
     (setq evil-operator-state-cursor nil)
     (setq evil-respect-visual-line-mode t) 
     :config
