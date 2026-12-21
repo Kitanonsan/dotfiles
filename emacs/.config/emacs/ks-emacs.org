@@ -320,7 +320,7 @@ optional: fd - https://github.com/sharkdp/fd
     :config
     (defun ks-eshell-prompt-function ()
       (let (user at system directory git-branch-unparsed git-branch prompt)
-        (setq user (propertize (user-login-name) 'face `(:foreground ,(face-foreground 'ansi-color-bright-blue) :weight bold)))
+        (setq user (propertize (user-login-name) 'face `(:foreground ,(face-foreground 'ansi-color-bright-cyan) :weight bold)))
         (setq at (propertize "@" 'face `(:foreground ,(face-foreground 'default) :weight bold)))
         (setq system (propertize (system-name) 'face `(:foreground ,(face-foreground 'ansi-color-bright-magenta) :weight bold)))
         (setq directory (propertize (abbreviate-file-name (eshell/pwd)) 'face `(:foreground ,(face-foreground 'ansi-color-bright-green) :weight bold)))
