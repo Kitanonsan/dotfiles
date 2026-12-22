@@ -6,6 +6,7 @@
 
 (setq frame-resize-pixelwise t)
 (setq frame-inhibit-implied-resize t)
+(add-to-list 'default-frame-alist '(fullscreen . maximized))
 
 (setq-default pgtk-wait-for-event-timeout 0.001)
 
