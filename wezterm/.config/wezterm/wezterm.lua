@@ -1,10 +1,6 @@
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
--- GPU configuration
--- config.front_end = 'WebGpu'
--- config.webgpu_power_preference = 'HighPerformance'
-
 -- General
 config.color_scheme = 'iTerm2 Default'
 config.font = wezterm.font("Geist Mono")
