@@ -351,6 +351,15 @@ optional: fd - https://github.com/sharkdp/fd
     (setq completion-preview-minimum-symbol-length 3))
 
 #+end_src
+** windmove
+#+begin_src emacs-lisp
+
+  (use-package windmove
+    :ensure nil
+    :config
+    (windmove-default-keybindings))
+
+#+end_src
 * Completion framework
 ** Vertico
 #+begin_src emacs-lisp
@@ -368,17 +377,6 @@ optional: fd - https://github.com/sharkdp/fd
   (use-package marginalia
     :init
     (marginalia-mode))
-
-#+end_src
-** Helpful
-#+begin_src emacs-lisp
-
-  (use-package helpful
-    :bind
-    ([remap describe-function] . helpful-callable)
-    ([remap describe-variable] . helpful-variable)
-    ([remap describe-command] . helpful-command)
-    ([remap describe-key] . helpful-key))
 
 #+end_src
 ** Consult
@@ -474,6 +472,28 @@ required: ripgrep - https://github.com/BurntSushi/ripgrep
   	  embark-isearch-highlight-indicator)))
 
   (use-package embark-consult)
+
+#+end_src
+** Helpful
+#+begin_src emacs-lisp
+
+  (use-package helpful
+    :bind
+    ([remap describe-function] . helpful-callable)
+    ([remap describe-variable] . helpful-variable)
+    ([remap describe-command] . helpful-command)
+    ([remap describe-key] . helpful-key))
+
+#+end_src
+** Which-key
+#+begin_src emacs-lisp
+
+  (use-package which-key
+    :config
+    (setq which-key-idle-delay 0.5)
+    (setq which-key-idle-secondary-delay 0.2)
+    (setq which-key-use-C-h-commands nil)
+    (which-key-mode 1))
 
 #+end_src
 * Org mode
@@ -871,34 +891,6 @@ required: ripgrep - https://github.com/BurntSushi/ripgrep
     (setq visual-replace-display-total t)
     (define-key visual-replace-mode-map (kbd "C-l")
   	      visual-replace-secondary-mode-map))
-
-#+end_src
-** Which-key
-#+begin_src emacs-lisp
-
-  (use-package which-key
-    :config
-    (setq which-key-idle-delay 0.5)
-    (setq which-key-idle-secondary-delay 0.2)
-    (setq which-key-use-C-h-commands nil)
-    (which-key-mode 1))
-
-#+end_src
-** Posframe
-#+begin_src emacs-lisp
-
-  (use-package posframe)
-
-#+end_src
-** Ace-window
-#+begin_src emacs-lisp
-
-  (use-package ace-window
-    :bind* (("M-o" . ace-window))
-    :config
-    (ace-window-posframe-mode 1)
-    (setq aw-scope 'frame)
-    (setq aw-background nil))
 
 #+end_src
 ** Hydra

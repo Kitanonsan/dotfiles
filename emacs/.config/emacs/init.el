@@ -251,6 +251,11 @@
   (setq completion-preview-idle-delay 0.2)
   (setq completion-preview-minimum-symbol-length 3))
 
+(use-package windmove
+  :ensure nil
+  :config
+  (windmove-default-keybindings))
+
 (use-package vertico
   :custom
   (vertico-cycle t)
@@ -260,13 +265,6 @@
 (use-package marginalia
   :init
   (marginalia-mode))
-
-(use-package helpful
-  :bind
-  ([remap describe-function] . helpful-callable)
-  ([remap describe-variable] . helpful-variable)
-  ([remap describe-command] . helpful-command)
-  ([remap describe-key] . helpful-key))
 
 (use-package consult
   :bind 
@@ -349,6 +347,20 @@
 	  embark-isearch-highlight-indicator)))
 
 (use-package embark-consult)
+
+(use-package helpful
+  :bind
+  ([remap describe-function] . helpful-callable)
+  ([remap describe-variable] . helpful-variable)
+  ([remap describe-command] . helpful-command)
+  ([remap describe-key] . helpful-key))
+
+(use-package which-key
+  :config
+  (setq which-key-idle-delay 0.5)
+  (setq which-key-idle-secondary-delay 0.2)
+  (setq which-key-use-C-h-commands nil)
+  (which-key-mode 1))
 
 (defun ks-org-minor-mode-setup ()
   (variable-pitch-mode 1)
@@ -626,22 +638,6 @@
   (setq visual-replace-display-total t)
   (define-key visual-replace-mode-map (kbd "C-l")
 	      visual-replace-secondary-mode-map))
-
-(use-package which-key
-  :config
-  (setq which-key-idle-delay 0.5)
-  (setq which-key-idle-secondary-delay 0.2)
-  (setq which-key-use-C-h-commands nil)
-  (which-key-mode 1))
-
-(use-package posframe)
-
-(use-package ace-window
-  :bind* (("M-o" . ace-window))
-  :config
-  (ace-window-posframe-mode 1)
-  (setq aw-scope 'frame)
-  (setq aw-background nil))
 
 (use-package hydra)
 
