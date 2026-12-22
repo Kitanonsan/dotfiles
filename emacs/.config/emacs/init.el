@@ -671,7 +671,7 @@
   (setq evil-want-fine-undo t)
   (setq evil-want-C-u-scroll t)
   (setq evil-want-C-i-jump nil)
-  (setq evil-insert-state-cursor nil)
+  (setq evil-emacs-state-cursor '(bar . 2))
   (setq evil-operator-state-cursor nil)
   (setq evil-respect-visual-line-mode t) 
   :config
