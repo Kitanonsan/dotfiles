@@ -97,7 +97,6 @@
 required: Geist Mono - https://vercel.com/font
 Inter - https://fonts.google.com/specimen/Inter
 Sarabun - https://fonts.google.com/specimen/Sarabun
-Symbols Nerd Font - https://www.nerdfonts.com/font-downloads
 #+begin_src emacs-lisp
 
   (defvar ks-default-font-size 110)
