@@ -83,10 +83,15 @@
 	  (fg-region unspecified)
 	  (bg-tab-other bg-tab-bar))))
 
-(load-theme 'modus-operandi t)
+(use-package modus-vague
+  :config
+  (setq modus-vague-palette-overrides
+	'((bg-region "#424257"))))
+
+(load-theme 'modus-vague t)
 
 (when (daemonp)
-  (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-operandi))))
+  (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-vague))))
 
 (use-package doom-modeline
   :init (doom-modeline-mode 1)
@@ -137,7 +142,8 @@
   :bind
   ("C-x C-b" . ibuffer)
   :hook
-  ((ibuffer-mode . (lambda () (ibuffer-switch-to-saved-filter-groups "Main"))))
+  ((ibuffer-mode . hl-line-mode)
+   (ibuffer-mode . (lambda () (ibuffer-switch-to-saved-filter-groups "Main"))))
   :config
   (setq ibuffer-show-empty-filter-groups nil)
   (setq ibuffer-saved-filter-groups
