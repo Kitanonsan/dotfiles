@@ -646,6 +646,8 @@
 
   (global-set-key (kbd "C-c N") 'ks-toggle-prog-mode-line-numbers)
 
+  (ks-toggle-prog-mode-line-numbers) 
+
 #+end_src
 ** Eglot
 #+begin_src emacs-lisp
