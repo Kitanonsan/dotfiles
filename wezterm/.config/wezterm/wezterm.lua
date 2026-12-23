@@ -1,7 +1,12 @@
 local wezterm = require("wezterm")
+local mux = wezterm.mux
 local config = wezterm.config_builder()
 
--- General
+wezterm.on('gui-startup', function(cmd)
+  local tab, pane, window = mux.spawn_window(cmd or {})
+  window:gui_window():maximize()
+end)
+
 config.color_scheme = 'iTerm2 Default'
 config.font = wezterm.font("Geist Mono")
 config.font_size = 11
