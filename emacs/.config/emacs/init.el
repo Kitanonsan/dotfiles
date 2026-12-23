@@ -83,15 +83,10 @@
 	  (fg-region unspecified)
 	  (bg-tab-other bg-tab-bar))))
 
-(use-package modus-vague
-  :config
-  (setq modus-vague-palette-overrides
-	'((bg-region "#424257"))))
-
-(load-theme 'modus-vague t)
+(load-theme 'modus-operandi t)
 
 (when (daemonp)
-  (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-vague))))
+  (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-operandi))))
 
 (use-package doom-modeline
   :init (doom-modeline-mode 1)

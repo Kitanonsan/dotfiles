@@ -7,7 +7,7 @@ wezterm.on('gui-startup', function(cmd)
   window:gui_window():maximize()
 end)
 
-config.color_scheme = 'Tomorrow Night (Gogh)'
+config.color_scheme = 'iTerm2 Default'
 config.font = wezterm.font("Cousine Nerd Font")
 config.font_size = 11
 config.enable_tab_bar = true
