@@ -8,7 +8,7 @@ wezterm.on('gui-startup', function(cmd)
 end)
 
 config.color_scheme = 'iTerm2 Default'
-config.font = wezterm.font("Cousine Nerd Font")
+config.font = wezterm.font("DejaVu Sans Mono")
 config.font_size = 11
 config.enable_tab_bar = true
 config.hide_tab_bar_if_only_one_tab = true

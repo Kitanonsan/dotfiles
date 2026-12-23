@@ -59,8 +59,8 @@
 (defvar ks-default-variable-font-size 160)
 
 (defun ks-set-font-faces ()
-  (set-face-attribute 'default nil :family "Cousine Nerd Font" :height ks-default-font-size :weight 'regular)
-  (set-face-attribute 'fixed-pitch nil :family "Cousine Nerd Font" :height ks-default-font-size :weight 'regular)
+  (set-face-attribute 'default nil :family "Geist Mono" :height ks-default-font-size :weight 'regular)
+  (set-face-attribute 'fixed-pitch nil :family "Geist Mono" :height ks-default-font-size :weight 'regular)
   (set-face-attribute 'variable-pitch nil :family "Inter" :height ks-default-variable-font-size :weight 'regular)
   (set-fontset-font t 'thai-iso8859-11 (font-spec :family "Sarabun" :height ks-default-variable-font-size :weight 'regular)))
 

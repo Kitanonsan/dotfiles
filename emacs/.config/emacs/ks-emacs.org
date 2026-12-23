@@ -95,17 +95,14 @@
 
 #+end_src
 ** Font
-required: Cousine Nerd Font - https://www.nerdfonts.com/font-downloads
-Inter - https://fonts.google.com/specimen/Inter
-Sarabun - https://fonts.google.com/specimen/Sarabun
 #+begin_src emacs-lisp
 
   (defvar ks-default-font-size 110)
   (defvar ks-default-variable-font-size 160)
 
   (defun ks-set-font-faces ()
-    (set-face-attribute 'default nil :family "Cousine Nerd Font" :height ks-default-font-size :weight 'regular)
-    (set-face-attribute 'fixed-pitch nil :family "Cousine Nerd Font" :height ks-default-font-size :weight 'regular)
+    (set-face-attribute 'default nil :family "Geist Mono" :height ks-default-font-size :weight 'regular)
+    (set-face-attribute 'fixed-pitch nil :family "Geist Mono" :height ks-default-font-size :weight 'regular)
     (set-face-attribute 'variable-pitch nil :family "Inter" :height ks-default-variable-font-size :weight 'regular)
     (set-fontset-font t 'thai-iso8859-11 (font-spec :family "Sarabun" :height ks-default-variable-font-size :weight 'regular)))
 
@@ -172,7 +169,6 @@ Sarabun - https://fonts.google.com/specimen/Sarabun
 #+end_src
 * Built-in
 ** Dired
-optional: fd - https://github.com/sharkdp/fd
 #+begin_src emacs-lisp
 
   (setq delete-by-moving-to-trash t)
@@ -353,7 +349,7 @@ optional: fd - https://github.com/sharkdp/fd
     (setq completion-preview-minimum-symbol-length 3))
 
 #+end_src
-** windmove
+** Windmove
 #+begin_src emacs-lisp
 
   (use-package windmove
@@ -382,7 +378,6 @@ optional: fd - https://github.com/sharkdp/fd
 
 #+end_src
 ** Consult
-required: ripgrep - https://github.com/BurntSushi/ripgrep
 #+begin_src emacs-lisp
 
   (use-package consult
@@ -610,7 +605,6 @@ required: ripgrep - https://github.com/BurntSushi/ripgrep
 
 #+end_src
 ** Jinx
-required: aspell - http://aspell.net/
 #+begin_src emacs-lisp
 
   (use-package jinx
@@ -619,8 +613,7 @@ required: aspell - http://aspell.net/
   	 ("C-M-$" . jinx-languages)))
 
 #+end_src
-** Lsp-LTex+
-required: ltex-ls-plus server - https://github.com/emacs-languagetool/lsp-ltex-plus/tree/master
+** LSP-LTex+
 #+begin_src emacs-lisp
 
   (use-package lsp-ltex-plus
@@ -655,7 +648,6 @@ required: ltex-ls-plus server - https://github.com/emacs-languagetool/lsp-ltex-p
 
 #+end_src
 ** Eglot
-optional: rassumfrassum - https://github.com/joaotavora/rassumfrassum (install with pipx)
 #+begin_src emacs-lisp
 
   (use-package eglot
@@ -855,7 +847,6 @@ optional: rassumfrassum - https://github.com/joaotavora/rassumfrassum (install w
 
 #+end_src
 ** Dumb Jump
-required: ripgrep - https://github.com/BurntSushi/ripgrep
 #+begin_src emacs-lisp
 
   (use-package dumb-jump
