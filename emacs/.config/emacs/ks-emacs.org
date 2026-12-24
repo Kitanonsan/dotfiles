@@ -2,7 +2,7 @@
 #+PROPERTY: header-args:emacs-lisp :tangle ./init.el :mkdirp yes
 
 * General
-** Initialization
+** Early-init
 #+begin_src emacs-lisp :tangle ./early-init.el
   ;; -*- lexical-binding: t; -*-
 
@@ -158,7 +158,7 @@
 ** Custom keybindings
 #+begin_src emacs-lisp
 
-  (global-set-key (kbd "C-|") 'duplicate-line)
+
 
 #+end_src
 ** Input language 

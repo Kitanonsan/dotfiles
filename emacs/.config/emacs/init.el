@@ -100,7 +100,7 @@
 (blink-cursor-mode -1)
 (delete-selection-mode 1)
 
-(global-set-key (kbd "C-|") 'duplicate-line)
+
 
 (setq default-input-method "thai-kesmanee")
 
