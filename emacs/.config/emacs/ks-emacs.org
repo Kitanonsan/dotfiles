@@ -801,12 +801,6 @@
     (magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1))
 
 #+end_src
-** Forge
-#+begin_src emacs-lisp
-
-  (use-package forge)
-
-#+end_src
 ** Ghostel
 #+begin_src emacs-lisp
 
