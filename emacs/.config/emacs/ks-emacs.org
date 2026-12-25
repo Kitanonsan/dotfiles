@@ -26,7 +26,7 @@
   (setq package-enable-at-startup nil)
 
 #+end_src
-** Package system
+** Init
 #+begin_src emacs-lisp
   ;; -*- lexical-binding: t; -*-
 
@@ -790,7 +790,7 @@
     (add-hook 'xref-backend-functions #'dumb-jump-xref-activate))
 
 #+end_src
-** diff-hl
+** Diff-hl
 #+begin_src emacs-lisp
 
   (use-package diff-hl
@@ -819,7 +819,25 @@
   	      visual-replace-secondary-mode-map))
 
 #+end_src
-** avy
+** Multiple-cursors
+#+begin_src emacs-lisp
+
+  (use-package multiple-cursors
+    :bind
+    (("C-<" . mc/mark-previous-like-this)
+     ("C->" . mc/mark-next-like-this)))
+
+#+end_src
+** Expreg
+#+begin_src emacs-lisp
+
+  (use-package expreg
+    :bind
+    (("C-=" . expreg-expand)
+     ("C--" . expreg-contract)))
+
+#+end_src
+** Avy
 #+begin_src emacs-lisp
 
   (use-package avy
@@ -827,14 +845,5 @@
     (("C-:" . avy-goto-char-timer))
     :config
     (setq avy-all-windows nil))
-
-#+end_src
-** expreg
-#+begin_src emacs-lisp
-
-  (use-package expreg
-    :bind
-    (("C-=" . expreg-expand)
-     ("C--" . expreg-contract)))
 
 #+end_src

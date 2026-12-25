@@ -586,13 +586,18 @@
   (define-key visual-replace-mode-map (kbd "C-l")
 	      visual-replace-secondary-mode-map))
 
-(use-package avy
+(use-package multiple-cursors
   :bind
-  (("C-:" . avy-goto-char-timer))
-  :config
-  (setq avy-all-windows nil))
+  (("C-<" . mc/mark-previous-like-this)
+   ("C->" . mc/mark-next-like-this)))
 
 (use-package expreg
   :bind
   (("C-=" . expreg-expand)
    ("C--" . expreg-contract)))
+
+(use-package avy
+  :bind
+  (("C-:" . avy-goto-char-timer))
+  :config
+  (setq avy-all-windows nil))
