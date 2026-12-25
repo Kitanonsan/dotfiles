@@ -586,83 +586,13 @@
   (define-key visual-replace-mode-map (kbd "C-l")
 	      visual-replace-secondary-mode-map))
 
-(use-package undo-fu)
-
-(use-package goto-chg)
-
-(use-package evil
-  :init
-  (setq evil-want-integration t)
-  (setq evil-want-keybinding nil)
-  (setq evil-disable-insert-state-bindings t) 
-  (setq evil-undo-system 'undo-fu)
-  (setq evil-want-fine-undo t)
-  (setq evil-want-C-u-scroll t)
-  (setq evil-want-C-i-jump nil)
-  (setq evil-insert-state-cursor nil)
-  (setq evil-operator-state-cursor nil)
-  (setq evil-respect-visual-line-mode t) 
+(use-package avy
+  :bind
+  (("C-:" . avy-goto-char-timer))
   :config
-  (evil-mode 1)
-  (evil-define-key* 'normal 'global
-    (kbd "M-.") nil
-    (kbd "M-?") nil))
-
-(use-package evil-collection
-  :after evil
-  :config
-  (evil-collection-init))
-
-(use-package evil-textobj-tree-sitter
-  :after evil
-  :config
-  (define-key evil-outer-text-objects-map "f" (evil-textobj-tree-sitter-get-textobj "function.outer"))
-  (define-key evil-inner-text-objects-map "f" (evil-textobj-tree-sitter-get-textobj "function.inner"))
-  (define-key evil-outer-text-objects-map "c" (evil-textobj-tree-sitter-get-textobj "class.outer"))
-  (define-key evil-inner-text-objects-map "c" (evil-textobj-tree-sitter-get-textobj "class.inner"))
-  (define-key evil-outer-text-objects-map "l" (evil-textobj-tree-sitter-get-textobj "loop.outer"))
-  (define-key evil-inner-text-objects-map "l" (evil-textobj-tree-sitter-get-textobj "loop.inner"))
-  (define-key evil-outer-text-objects-map "?" (evil-textobj-tree-sitter-get-textobj "conditional.outer"))
-  (define-key evil-inner-text-objects-map "?" (evil-textobj-tree-sitter-get-textobj "conditional.inner"))
-  (define-key evil-outer-text-objects-map "=" (evil-textobj-tree-sitter-get-textobj "assignment.outer"))
-  (define-key evil-inner-text-objects-map "=" (evil-textobj-tree-sitter-get-textobj "assignment.inner"))
-  (define-key evil-outer-text-objects-map "/" (evil-textobj-tree-sitter-get-textobj "comment.outer"))
-  (define-key evil-inner-text-objects-map "/" (evil-textobj-tree-sitter-get-textobj "comment.inner"))
-  (define-key evil-outer-text-objects-map "," (evil-textobj-tree-sitter-get-textobj "parameter.outer"))
-  (define-key evil-inner-text-objects-map "," (evil-textobj-tree-sitter-get-textobj "parameter.inner")))
-
-(use-package evil-surround
-  :after evil
-  :config
-  (global-evil-surround-mode 1))
-
-(use-package evil-multiedit
-  :after evil
-  :config
-  (evil-define-key* 'visual 'global
-    "R"           #'evil-multiedit-match-all
-    (kbd "M-d")   #'evil-multiedit-match-and-next
-    (kbd "M-D")   #'evil-multiedit-match-and-prev
-    (kbd "C-M-d") #'evil-multiedit-restore)
-  (evil-define-key* 'normal 'global
-    (kbd "M-d")   #'evil-multiedit-match-symbol-and-next
-    (kbd "M-D")   #'evil-multiedit-match-symbol-and-prev)
-  (evil-ex-define-cmd "ie[dit]" #'evil-multiedit-ex-match)
-  (with-eval-after-load 'evil-multiedit
-    (evil-define-key* 'insert evil-multiedit-mode-map
-      (kbd "C-n") nil
-      (kbd "C-p") nil)))
+  (setq avy-all-windows nil))
 
 (use-package expreg
-  :after evil
-  :config
-  (evil-define-key 'visual 'global
-    (kbd "C-=") 'expreg-expand
-    (kbd "C--") 'expreg-contract))
-
-(use-package avy
-  :after evil
-  :config
-  (setq avy-all-windows nil)
-  (evil-define-key '(normal visual) 'global
-    (kbd "C-:") 'avy-goto-char-timer))
+  :bind
+  (("C-=" . expreg-expand)
+   ("C--" . expreg-contract)))
