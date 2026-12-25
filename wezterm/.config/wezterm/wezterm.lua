@@ -17,7 +17,7 @@ config.colors = {
     },
 }
 
-config.font = wezterm.font 'GeistMono Nerd Font'
+config.font = wezterm.font 'Geist Mono'
 config.font_size = 11
 
 config.enable_tab_bar = true
