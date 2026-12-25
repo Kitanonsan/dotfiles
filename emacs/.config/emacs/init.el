@@ -168,6 +168,12 @@
 	   ("JSON" (or
 		    (mode . js-json-mode)
 		    (mode . json-ts-mode)))
+	   ("Config" (or
+		      (mode . conf-mode)
+		      (mode . conf-unix-mode)))
+	   ("Org" (mode . org-mode))
+	   ("Text" (mode . text-mode))
+	   ("Directories" (mode . dired-mode))
 	   ("Grep" (mode . grep-mode))
 	   ("Embark Collect" (mode . embark-collect-mode))
 	   ("Magit" (or
@@ -178,19 +184,11 @@
 		     (mode . magit-process-mode)
 		     (mode . magit-revision-mode)
 		     (mode . magit-status-mode)))
-	   ("Terminal" (or
-			(mode . ghostel-mode)
-			(mode . term-mode)))
 	   ("Eshell" (mode . eshell-mode))
 	   ("Shell" (or
 		     (mode . shell-mode)
 		     (mode . shell-command-mode)))
-	   ("Config" (or
-		      (mode . conf-mode)
-		      (mode . conf-unix-mode)))
-	   ("Org" (mode . org-mode))
-	   ("Text" (mode . text-mode))
-	   ("Directories" (mode . dired-mode))))))
+	   ("Terminal" (mode . term-mode))))))
 
 (setq trusted-content '("~/Projects/"
 			"~/Study/"))
@@ -581,43 +579,6 @@
   :custom
   (magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1))
 
-(use-package ghostel
-  :hook ((eshell-load . ghostel-eshell-visual-command-mode)
-	 (after-init . ghostel-compile-global-mode)
-	 (after-init . ghostel-shell-command-global-mode)
-	 (after-init . ghostel-comint-global-mode))
-  :bind (("C-c t" . ghostel)
- 	 :map ghostel-semi-char-mode-map
- 	 ("C-k"  . ghostel-send-C-k-and-kill)
- 	 :map project-prefix-map
- 	 ("t" . ghostel-project)
- 	 ("T" . ghostel-project-list-buffers))
-  :config
-  (make-directory (expand-file-name "ghostel-module/" user-emacs-directory) t)
-  (setq ghostel-module-directory (expand-file-name "ghostel-module/" user-emacs-directory))
-  (defun ghostel-send-C-k-and-kill ()
-    (interactive)
-    (kill-ring-save (point) (line-end-position))
-    (ghostel-send-key "k" "ctrl")))
-
-(use-package consult-ghostel
-  :hook (after-init . consult-ghostel-mode)
-  :bind(:map ghostel-semi-char-mode-map
-	     ("C-c h" . consult-ghostel-history)))
-
-(defun ks-terminal-buffer-setup ()
-  (setq-local truncate-lines t)
-  (setq-local nobreak-char-display nil)
-  (setq-local bidi-paragraph-direction 'left-to-right)
-  (setq-local bidi-inhibit-bpa t)
-  (setq-local scroll-conservatively most-positive-fixnum)
-  (setq-local hscroll-margin 0)
-  (setq-local scroll-margin 0)
-  (setq-local auto-hscroll-mode nil)
-  (setq-local process-adaptive-read-buffering nil))
-
-(add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
-
 (use-package dumb-jump
   :custom
   (dumb-jump-prefer-searcher 'rg)
@@ -739,7 +700,3 @@
   (setq avy-all-windows nil)
   (evil-define-key '(normal visual) 'global
     (kbd "C-:") 'avy-goto-char-timer))
-
-(use-package evil-ghostel
-  :after (ghostel evil)
-  :hook (ghostel-mode . evil-ghostel-mode))
