@@ -656,6 +656,12 @@
   (use-package flymake)
 
 #+end_src
+** Eldoc
+#+begin_src emacs-lisp
+
+  (use-package eldoc)
+
+#+end_src
 ** Treesit-auto
 #+begin_src emacs-lisp
 

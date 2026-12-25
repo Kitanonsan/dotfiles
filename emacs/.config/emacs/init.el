@@ -480,6 +480,8 @@
 
 (use-package flymake)
 
+(use-package eldoc)
+
 (use-package treesit-auto
   :custom
   (treesit-auto-install 'prompt)
