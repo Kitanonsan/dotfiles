@@ -482,6 +482,8 @@
 
 (use-package eldoc)
 
+(use-package markdown-mode)
+
 (use-package treesit-auto
   :custom
   (treesit-auto-install 'prompt)

@@ -662,6 +662,12 @@
   (use-package eldoc)
 
 #+end_src
+** Markdown
+#+begin_src emacs-lisp
+
+  (use-package markdown-mode)
+
+#+end_src
 ** Treesit-auto
 #+begin_src emacs-lisp
 
