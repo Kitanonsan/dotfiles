@@ -586,24 +586,6 @@
   (define-key visual-replace-mode-map (kbd "C-l")
 	      visual-replace-secondary-mode-map))
 
-(use-package hydra)
-
-(defhydra hydra-window (:color red :hint nil)
-  "
-  Window Size:
-    [_e_] enlarge      [_n_] narrower
-    [_s_] shrink       [_w_] wider
-    [_b_] balance      [_q_] quit
-  "
-  ("e" enlarge-window)
-  ("s" shrink-window)
-  ("n" shrink-window-horizontally)
-  ("w" enlarge-window-horizontally)
-  ("b" balance-windows)
-  ("q" nil :exit t))
-
-(global-set-key (kbd "C-c w") #'hydra-window/body)
-
 (use-package undo-fu)
 
 (use-package goto-chg)
