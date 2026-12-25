@@ -235,22 +235,6 @@
       (propertize (concat user at system semicolon directory git-branch prompt (propertize " " 'face `(:weight regular))) 'read-only t)))
   (setq eshell-prompt-function 'ks-eshell-prompt-function))
 
-(use-package bash-completion
-  :after eshell
-  :hook (eshell-mode . (lambda () (add-hook 'completion-at-point-functions 'bash-completion-capf-nonexclusive nil t))))
-
-(use-package completion-preview
-  :hook (eshell-mode)
-  :bind
-  (:map completion-preview-active-mode-map
-	("M-n" . completion-preview-next-candidate)
-	("M-p" . completion-preview-prev-candidate)
-	("<tab>" . completion-preview-insert)
-	("M-<tab>" . completion-preview-complete))
-  :config
-  (setq completion-preview-idle-delay 0.2)
-  (setq completion-preview-minimum-symbol-length 3))
-
 (use-package windmove
   :ensure nil
   :config
