@@ -172,6 +172,9 @@
 		      (mode . conf-mode)
 		      (mode . conf-unix-mode)))
 	   ("Org" (mode . org-mode))
+	   ("Markdown" (or
+			(mode . markdown-mode)
+			(mode . markdown-ts-mode)))
 	   ("Text" (mode . text-mode))
 	   ("Directories" (mode . dired-mode))
 	   ("Grep" (mode . grep-mode))
@@ -478,12 +481,6 @@
   (add-to-list 'eglot-ignored-server-capabilities :documentHighlightProvider)
   (add-to-list 'eglot-ignored-server-capabilities :semanticTokensProvider))
 
-(use-package flymake)
-
-(use-package eldoc)
-
-(use-package markdown-mode)
-
 (use-package treesit-auto
   :custom
   (treesit-auto-install 'prompt)
@@ -566,6 +563,9 @@
 (use-package magit
   :custom
   (magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1))
+
+(use-package forge
+  :after magit)
 
 (use-package dumb-jump
   :custom

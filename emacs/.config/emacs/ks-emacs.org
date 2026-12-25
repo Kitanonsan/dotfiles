@@ -2,7 +2,7 @@
 #+PROPERTY: header-args:emacs-lisp :tangle ./init.el :mkdirp yes
 
 * General
-** early-init
+** Early initialization
 #+begin_src emacs-lisp :tangle ./early-init.el
   ;; -*- lexical-binding: t; -*-
 
@@ -26,7 +26,7 @@
   (setq package-enable-at-startup nil)
 
 #+end_src
-** init
+** Initialization
 #+begin_src emacs-lisp
   ;; -*- lexical-binding: t; -*-
 
@@ -135,7 +135,7 @@
     (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-operandi))))
 
 #+end_src
-** Modeline
+** Mode Line
 #+begin_src emacs-lisp
 
   (use-package doom-modeline
@@ -161,7 +161,7 @@
 
 
 #+end_src
-** Input language 
+** Input method 
 #+begin_src emacs-lisp
 
   (setq default-input-method "thai-kesmanee")
@@ -243,6 +243,9 @@
   		      (mode . conf-mode)
   		      (mode . conf-unix-mode)))
   	   ("Org" (mode . org-mode))
+  	   ("Markdown" (or
+  			(mode . markdown-mode)
+  			(mode . markdown-ts-mode)))
   	   ("Text" (mode . text-mode))
   	   ("Directories" (mode . dired-mode))
   	   ("Grep" (mode . grep-mode))
@@ -336,7 +339,7 @@
     (windmove-default-keybindings))
 
 #+end_src
-* Completion framework
+* Completion Framework
 ** Vertico
 #+begin_src emacs-lisp
 
@@ -471,7 +474,7 @@
     (which-key-mode 1))
 
 #+end_src
-* Org mode
+* Org Mode
 ** Org mode setup
 #+begin_src emacs-lisp
 
@@ -650,24 +653,6 @@
     (add-to-list 'eglot-ignored-server-capabilities :semanticTokensProvider))
 
 #+end_src
-** Flymake
-#+begin_src emacs-lisp
-
-  (use-package flymake)
-
-#+end_src
-** Eldoc
-#+begin_src emacs-lisp
-
-  (use-package eldoc)
-
-#+end_src
-** Markdown-mode
-#+begin_src emacs-lisp
-
-  (use-package markdown-mode)
-
-#+end_src
 ** Treesit-auto
 #+begin_src emacs-lisp
 
@@ -791,6 +776,13 @@
     (magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1))
 
 #+end_src
+** Forge
+#+begin_src emacs-lisp
+
+  (use-package forge
+    :after magit)
+
+#+end_src
 ** Dumb Jump
 #+begin_src emacs-lisp
 
@@ -813,14 +805,14 @@
 
 #+end_src
 * Utilities
-** Wgrep
+** wgrep
 #+begin_src emacs-lisp
 
   (use-package wgrep
     :commands (wgrep-change-to-wgrep-mode))
 
 #+end_src
-** Visual-replace
+** Visual replace
 #+begin_src emacs-lisp
 
   (use-package visual-replace
@@ -831,7 +823,7 @@
   	      visual-replace-secondary-mode-map))
 
 #+end_src
-* Modal editing
+* Modal Editing
 ** Evil
 #+begin_src emacs-lisp
 
