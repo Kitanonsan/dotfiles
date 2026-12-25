@@ -648,6 +648,7 @@
   (evil-define-key* 'normal 'global
     (kbd "M-d")   #'evil-multiedit-match-symbol-and-next
     (kbd "M-D")   #'evil-multiedit-match-symbol-and-prev)
+  (evil-ex-define-cmd "ie[dit]" 'evil-multiedit-ex-match)
   (with-eval-after-load 'evil-multiedit
     (evil-define-key* 'insert evil-multiedit-mode-map
       (kbd "C-n") nil
