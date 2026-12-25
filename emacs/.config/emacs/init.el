@@ -436,8 +436,8 @@
   :bind
   ("C-c L" . lsp-ltex-plus-mode)
   :config
-  (make-directory (expand-file-name "ltex-ls-plus-server/" user-emacs-directory) t)
-  (setq lsp-ltex-plus-ltex-ls-path (expand-file-name "ltex-ls-plus-server/" user-emacs-directory))
+  (make-directory (expand-file-name "ltex-plus-language-server/" user-emacs-directory) t)
+  (setq lsp-ltex-plus-ltex-ls-path (expand-file-name "ltex-plus-language-server/" user-emacs-directory))
   :custom
   (lsp-ltex-plus-idle-delay 0.4)
   (lsp-ltex-plus-check-programming-languages nil)
