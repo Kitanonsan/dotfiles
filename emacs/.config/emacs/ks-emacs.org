@@ -819,34 +819,3 @@
   	      visual-replace-secondary-mode-map))
 
 #+end_src
-** Multiple-cursors
-#+begin_src emacs-lisp
-
-  (use-package multiple-cursors
-    :bind
-    (("C-<" . mc/mark-previous-like-this)
-     ("C->" . mc/mark-next-like-this)
-     ("C-|" . mc/edit-lines)
-     ("C-M-<" . mc/unmark-previous-like-this)
-     ("C-M->" . mc/unmark-next-like-this)))
-
-#+end_src
-** Expreg
-#+begin_src emacs-lisp
-
-  (use-package expreg
-    :bind
-    (("C-=" . expreg-expand)
-     ("C--" . expreg-contract)))
-
-#+end_src
-** Avy
-#+begin_src emacs-lisp
-
-  (use-package avy
-    :bind
-    (("C-:" . avy-goto-char-timer))
-    :config
-    (setq avy-all-windows nil))
-
-#+end_src

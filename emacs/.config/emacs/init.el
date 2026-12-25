@@ -585,22 +585,3 @@
   (setq visual-replace-display-total t)
   (define-key visual-replace-mode-map (kbd "C-l")
 	      visual-replace-secondary-mode-map))
-
-(use-package multiple-cursors
-  :bind
-  (("C-<" . mc/mark-previous-like-this)
-   ("C->" . mc/mark-next-like-this)
-   ("C-|" . mc/edit-lines)
-   ("C-M-<" . mc/unmark-previous-like-this)
-   ("C-M->" . mc/unmark-next-like-this)))
-
-(use-package expreg
-  :bind
-  (("C-=" . expreg-expand)
-   ("C--" . expreg-contract)))
-
-(use-package avy
-  :bind
-  (("C-:" . avy-goto-char-timer))
-  :config
-  (setq avy-all-windows nil))
