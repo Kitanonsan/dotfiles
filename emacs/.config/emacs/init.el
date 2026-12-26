@@ -462,8 +462,6 @@
 
 (global-set-key (kbd "C-c N") 'ks-toggle-prog-mode-line-numbers)
 
-(ks-toggle-prog-mode-line-numbers)
-
 (use-package eglot
   :bind (("C-c E c" . eglot)
 	 :map eglot-mode-map
