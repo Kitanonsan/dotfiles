@@ -677,6 +677,22 @@
       (kbd "C-n") nil
       (kbd "C-p") nil)))
 
+(use-package evil-textobj-tree-sitter
+  :after evil
+  :config
+  (dolist (thing '(("f" . "function")
+                   ("c" . "class")
+                   ("," . "parameter")
+                   ("?" . "conditional")
+                   ("=" . "assignment")
+                   ("l" . "loop")
+                   ("/" . "comment")))
+    (pcase-let* ((`(,key . ,name) thing))
+      (define-key evil-inner-text-objects-map key
+		  (eval `(evil-textobj-tree-sitter-get-textobj ,(concat name ".inner"))))
+      (define-key evil-outer-text-objects-map key
+		  (eval `(evil-textobj-tree-sitter-get-textobj ,(concat name ".outer")))))))
+
 (use-package expreg
   :after evil
   :config
