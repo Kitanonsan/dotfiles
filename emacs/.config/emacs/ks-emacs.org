@@ -967,24 +967,6 @@
         (kbd "C-n") nil
         (kbd "C-p") nil)))
 
-  (use-package evil-textobj-tree-sitter
-    :after evil
-    :config
-    (define-key evil-outer-text-objects-map "f" (evil-textobj-tree-sitter-get-textobj "function.outer"))
-    (define-key evil-inner-text-objects-map "f" (evil-textobj-tree-sitter-get-textobj "function.inner"))
-    (define-key evil-outer-text-objects-map "c" (evil-textobj-tree-sitter-get-textobj "class.outer"))
-    (define-key evil-inner-text-objects-map "c" (evil-textobj-tree-sitter-get-textobj "class.inner"))
-    (define-key evil-outer-text-objects-map "l" (evil-textobj-tree-sitter-get-textobj "loop.outer"))
-    (define-key evil-inner-text-objects-map "l" (evil-textobj-tree-sitter-get-textobj "loop.inner"))
-    (define-key evil-outer-text-objects-map "?" (evil-textobj-tree-sitter-get-textobj "conditional.outer"))
-    (define-key evil-inner-text-objects-map "?" (evil-textobj-tree-sitter-get-textobj "conditional.inner"))
-    (define-key evil-outer-text-objects-map "=" (evil-textobj-tree-sitter-get-textobj "assignment.outer"))
-    (define-key evil-inner-text-objects-map "=" (evil-textobj-tree-sitter-get-textobj "assignment.inner"))
-    (define-key evil-outer-text-objects-map "/" (evil-textobj-tree-sitter-get-textobj "comment.outer"))
-    (define-key evil-inner-text-objects-map "/" (evil-textobj-tree-sitter-get-textobj "comment.inner"))
-    (define-key evil-outer-text-objects-map "," (evil-textobj-tree-sitter-get-textobj "parameter.outer"))
-    (define-key evil-inner-text-objects-map "," (evil-textobj-tree-sitter-get-textobj "parameter.inner")))
-
   (use-package expreg
     :after evil
     :config
