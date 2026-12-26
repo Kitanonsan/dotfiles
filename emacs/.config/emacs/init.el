@@ -121,6 +121,7 @@
   (setq dired-listing-switches
   	"-l --almost-all --human-readable --group-directories-first --no-group")
   (setq dirvish-large-directory-threshold 20000)
+  (setq dirvish-preview-dispatchers (remove 'epub dirvish-preview-dispatchers))
   (setq dirvish-attributes '(vc-state subtree-state git-msg file-modes file-time file-size))
   (setq dirvish-subtree-state-style 'plus)
   (setq dirvish-subtree-prefix "  ")
