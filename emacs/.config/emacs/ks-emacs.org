@@ -95,6 +95,9 @@
 
 #+end_src
 ** Font
+- Geist Mono https://vercel.com/font
+- Inter https://fonts.google.com/specimen/Inter
+- Sarabun https://fonts.google.com/specimen/Sarabun
 #+begin_src emacs-lisp
 
   (defvar ks-default-font-size 110)
