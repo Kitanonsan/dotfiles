@@ -174,15 +174,9 @@
 ** Dired
 *Dependencies*
 - fd https://github.com/sharkdp/fd
-- libvips (image preview) https://www.libvips.org/ 
-- Poppler (pdf preview) https://poppler.freedesktop.org/
-- ffmpegthumbnailer (video preview) https://github.com/dirkvdb/ffmpegthumbnailer 
-- MediaInfo (audio/video metadata generation) https://github.com/MediaArea/MediaInfo 
-- 7-zip (archive files preview) https://www.7-zip.org/
-- ImageMagick (font preview) https://github.com/ImageMagick/ImageMagick
 #+begin_src shell
 
-  sudo zypper install fd vips-tools poppler-tools ffmpegthumbnailer mediainfo 7zip ImageMagick 
+  sudo zypper install fd
 
 #+end_src
 #+begin_src emacs-lisp
@@ -204,7 +198,7 @@
     (setq dired-listing-switches
     	"-l --almost-all --human-readable --group-directories-first --no-group")
     (setq dirvish-large-directory-threshold 20000)
-    (setq dirvish-preview-dispatchers (remove 'epub dirvish-preview-dispatchers))
+    (setq dirvish-preview-dispatchers '())
     (setq dirvish-attributes '(vc-state subtree-state git-msg file-modes file-time file-size))
     (setq dirvish-subtree-state-style 'plus)
     (setq dirvish-subtree-prefix "  ")
