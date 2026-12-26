@@ -188,7 +188,6 @@
     (setq dired-listing-switches
     	"-l --almost-all --human-readable --group-directories-first --no-group")
     (setq dirvish-large-directory-threshold 20000)
-    (setq dirvish-preview-dispatchers nil)
     (setq dirvish-attributes '(vc-state subtree-state git-msg file-modes file-time file-size))
     (setq dirvish-subtree-state-style 'plus)
     (setq dirvish-subtree-prefix "  ")
@@ -337,6 +336,12 @@
     :ensure nil
     :config
     (windmove-default-keybindings))
+
+#+end_src
+** TRAMP
+#+begin_src emacs-lisp
+
+
 
 #+end_src
 * Completion Framework
