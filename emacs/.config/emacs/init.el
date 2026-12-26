@@ -654,6 +654,8 @@
 
 (use-package evil-collection
   :after evil
+  :init
+  (setq evil-collection-key-blacklist '("SPC"))
   :config
   (evil-collection-init))
 
@@ -694,6 +696,17 @@
 		  (eval `(evil-textobj-tree-sitter-get-textobj ,(concat name ".inner"))))
       (define-key evil-outer-text-objects-map key
 		  (eval `(evil-textobj-tree-sitter-get-textobj ,(concat name ".outer")))))))
+
+(use-package god-mode
+  :after evil
+  :config
+  (setq god-mod-alist
+	'((nil . "C-")
+          ("m" . "M-")
+          ("g" . "C-M-")))
+  (evil-define-key* 'normal 'global (kbd "SPC") #'god-execute-with-current-bindings)
+  (with-eval-after-load 'god-mode
+    (which-key-enable-god-mode-support)))
 
 (use-package expreg
   :after evil
