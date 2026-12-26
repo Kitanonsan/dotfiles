@@ -448,6 +448,8 @@
   (lsp-ltex-plus-check-programming-languages nil)
   (lsp-ltex-plus-additional-rules-enable-picky-rules t))
 
+(use-package markdown-mode)
+
 (defun ks-toggle-prog-mode-line-numbers ()
   "Toggle display-line-numbers-mode in prog-mode"
   (interactive)
