@@ -110,6 +110,29 @@
 (with-eval-after-load 'dired
   (define-key dired-mode-map (kbd "C-+") #'dired-create-empty-file))
 
+(use-package dirvish
+  :init (dirvish-override-dired-mode)
+  :bind (:map dirvish-mode-map
+	      ("M-,"   . dired-up-directory)
+	      ("TAB" . dirvish-subtree-toggle)
+	      ("M-f" . dirvish-history-go-forward)
+	      ("M-b" . dirvish-history-go-backward))
+  :config
+  (setq dired-listing-switches
+  	"-l --almost-all --human-readable --group-directories-first --no-group")
+  (setq dirvish-large-directory-threshold 20000)
+  (setq dirvish-preview-dispatchers '())
+  (setq dirvish-attributes '(vc-state subtree-state git-msg file-modes file-time file-size))
+  (setq dirvish-subtree-state-style 'plus)
+  (setq dirvish-subtree-prefix "  ")
+  (setq dirvish-path-separators '(" ~" "  " " / "))
+  (setq dirvish-header-line-format '(:left (path " " vc-info) :right (freespace))))
+
+(use-package diredfl
+  :hook
+  ((dired-mode . diredfl-mode)
+   (dirvish-directory-view-mode . diredfl-mode)))
+
 (use-package ibuffer
   :bind
   ("C-x C-b" . ibuffer)
@@ -595,29 +618,6 @@
   (setq-local process-adaptive-read-buffering nil))
 
 (add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
-
-(use-package dirvish
-  :init (dirvish-override-dired-mode)
-  :bind (:map dirvish-mode-map
-	      ("M-,"   . dired-up-directory)
-	      ("TAB" . dirvish-subtree-toggle)
-	      ("M-f" . dirvish-history-go-forward)
-	      ("M-b" . dirvish-history-go-backward))
-  :config
-  (setq dired-listing-switches
-  	"-l --almost-all --human-readable --group-directories-first --no-group")
-  (setq dirvish-large-directory-threshold 20000)
-  (setq dirvish-preview-dispatchers '())
-  (setq dirvish-attributes '(vc-state subtree-state git-msg file-modes file-time file-size))
-  (setq dirvish-subtree-state-style 'plus)
-  (setq dirvish-subtree-prefix "  ")
-  (setq dirvish-path-separators '(" ~" "  " " / "))
-  (setq dirvish-header-line-format '(:left (path " " vc-info) :right (freespace))))
-
-(use-package diredfl
-  :hook
-  ((dired-mode . diredfl-mode)
-   (dirvish-directory-view-mode . diredfl-mode)))
 
 (use-package wgrep
   :commands (wgrep-change-to-wgrep-mode))
