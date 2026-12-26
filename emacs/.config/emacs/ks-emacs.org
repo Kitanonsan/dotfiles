@@ -174,11 +174,6 @@
 ** Dired
 *Dependencies*
 - fd https://github.com/sharkdp/fd
-#+begin_src shell
-
-  sudo zypper install fd
-
-#+end_src
 #+begin_src emacs-lisp
 
   (setq delete-by-moving-to-trash t)
@@ -378,11 +373,6 @@
 *Dependencies*
 - ripgrep (rg) https://github.com/BurntSushi/ripgrep
 - fd https://github.com/sharkdp/fd
-#+begin_src shell
-
-  sudo zypper install ripgrep fd
-
-#+end_src
 #+begin_src emacs-lisp
 
   (use-package consult
@@ -614,11 +604,6 @@
 ** Jinx
 *Dependencies*
 - aspell http://aspell.net/
-#+begin_src shell
-
-  sudo zypper install aspell
-
-#+end_src  
 #+begin_src emacs-lisp
 
   (use-package jinx
@@ -668,11 +653,6 @@
 ** Eglot
 *Optional*
 - rassumfrassum https://github.com/joaotavora/rassumfrassum
-#+begin_src shell
-
-  pipx install rassumfrassum 
-
-#+end_src  
 #+begin_src emacs-lisp
 
   (use-package eglot
@@ -828,11 +808,6 @@
 ** Dumb Jump
 *Dependencies*
 - ripgrep (rg) https://github.com/BurntSushi/ripgrep
-#+begin_src shell
-
-  sudo zypper install ripgrep
-
-#+end_src
 #+begin_src emacs-lisp
 
   (use-package dumb-jump
