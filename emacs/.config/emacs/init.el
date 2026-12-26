@@ -580,6 +580,43 @@
   (setq diff-hl-disable-on-remote t)
   (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
 
+(use-package ghostel
+  :hook ((eshell-load . ghostel-eshell-visual-command-mode)
+	 (after-init . ghostel-compile-global-mode)
+	 (after-init . ghostel-shell-command-global-mode)
+	 (after-init . ghostel-comint-global-mode))
+  :bind (("C-c t" . ghostel)
+ 	 :map ghostel-semi-char-mode-map
+ 	 ("C-k"  . ghostel-send-C-k-and-kill)
+ 	 :map project-prefix-map
+ 	 ("t" . ghostel-project)
+ 	 ("T" . ghostel-project-list-buffers))
+  :config
+  (make-directory (expand-file-name "ghostel-module/" user-emacs-directory) t)
+  (setq ghostel-module-directory (expand-file-name "ghostel-module/" user-emacs-directory))
+  (defun ghostel-send-C-k-and-kill ()
+    (interactive)
+    (kill-ring-save (point) (line-end-position))
+    (ghostel-send-key "k" "ctrl")))
+
+(use-package consult-ghostel
+  :hook (after-init . consult-ghostel-mode)
+  :bind(:map ghostel-semi-char-mode-map
+	     ("C-c h" . consult-ghostel-history)))
+
+(defun ks-terminal-buffer-setup ()
+  (setq-local truncate-lines t)
+  (setq-local nobreak-char-display nil)
+  (setq-local bidi-paragraph-direction 'left-to-right)
+  (setq-local bidi-inhibit-bpa t)
+  (setq-local scroll-conservatively most-positive-fixnum)
+  (setq-local hscroll-margin 0)
+  (setq-local scroll-margin 0)
+  (setq-local auto-hscroll-mode nil)
+  (setq-local process-adaptive-read-buffering nil))
+
+(add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
+
 (use-package wgrep
   :commands (wgrep-change-to-wgrep-mode))
 
@@ -671,3 +708,7 @@
   (setq avy-all-windows nil)
   (evil-define-key '(normal visual) 'global
     (kbd "C-:") 'avy-goto-char-timer))
+
+(use-package evil-ghostel
+  :after (ghostel evil)
+  :hook (ghostel-mode . evil-ghostel-mode))
