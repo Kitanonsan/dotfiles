@@ -705,8 +705,9 @@
           ("m" . "M-")
           ("g" . "C-M-")))
   (evil-define-key* 'normal 'global (kbd "SPC") #'god-execute-with-current-bindings)
-  (with-eval-after-load 'god-mode
-    (which-key-enable-god-mode-support)))
+  (evil-define-key* 'normal magit-mode-map (kbd "SPC") #'god-execute-with-current-bindings)
+  (evil-define-key* 'normal magit-section-mode-map (kbd "SPC") #'god-execute-with-current-bindings)
+  (which-key-enable-god-mode-support))
 
 (use-package expreg
   :after evil
