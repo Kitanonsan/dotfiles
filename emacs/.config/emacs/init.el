@@ -139,6 +139,10 @@
   :bind (:map dired-mode-map
 	      ("C-<return>" . dired-open-xdg)))
 
+(use-package dired-open-with
+  :bind (:map dired-mode-map
+	      ("C-S-<return>" . dired-open-with)))
+
 (use-package ibuffer
   :bind
   ("C-x C-b" . ibuffer)
