@@ -70,6 +70,8 @@
 		(ks-set-font-faces)))
   (ks-set-font-faces))
 
+(use-package nerd-icons)
+
 (use-package modus-themes
   :config
   (setq modus-themes-mixed-fonts t)
@@ -123,7 +125,7 @@
   (setq dirvish-large-directory-threshold 20000)
   (setq dirvish-preview-dispatchers '())
   (setq dirvish-attributes '(vc-state subtree-state git-msg file-modes file-time file-size))
-  (setq dirvish-subtree-state-style 'plus)
+  (setq dirvish-subtree-state-style 'nerd)
   (setq dirvish-subtree-prefix "  ")
   (setq dirvish-path-separators '(" ~" "  " " / "))
   (setq dirvish-header-line-format '(:left (path " " vc-info) :right (freespace))))
@@ -132,6 +134,10 @@
   :hook
   ((dired-mode . diredfl-mode)
    (dirvish-directory-view-mode . diredfl-mode)))
+
+(use-package dired-open
+  :bind (:map dired-mode-map
+	      ("C-<return>" . dired-open-xdg)))
 
 (use-package ibuffer
   :bind
