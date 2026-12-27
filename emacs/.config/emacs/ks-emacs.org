@@ -950,14 +950,12 @@
   (use-package evil-multiedit
     :after evil
     :config
-    (evil-define-key* 'visual 'global
-      "R"           #'evil-multiedit-match-all
-      (kbd "M-d")   #'evil-multiedit-match-and-next
-      (kbd "M-D")   #'evil-multiedit-match-and-prev
-      (kbd "C-M-d") #'evil-multiedit-restore)
-    (evil-define-key* 'normal 'global
+    (evil-define-key* '(normal visual) 'global
       (kbd "M-d")   #'evil-multiedit-match-symbol-and-next
       (kbd "M-D")   #'evil-multiedit-match-symbol-and-prev)
+    (evil-define-key* 'visual 'global
+      "R"           #'evil-multiedit-match-all
+      (kbd "C-M-d") #'evil-multiedit-restore)
     (evil-ex-define-cmd "ie[dit]" 'evil-multiedit-ex-match)
     (with-eval-after-load 'evil-multiedit
       (evil-define-key* 'insert evil-multiedit-mode-map
@@ -976,18 +974,18 @@
                      ("/" . "comment")))
       (pcase-let* ((`(,key . ,name) thing))
         (define-key evil-inner-text-objects-map key
-  		  (eval `(evil-textobj-tree-sitter-get-textobj ,(concat name ".inner"))))
+    		  (eval `(evil-textobj-tree-sitter-get-textobj ,(concat name ".inner"))))
         (define-key evil-outer-text-objects-map key
-  		  (eval `(evil-textobj-tree-sitter-get-textobj ,(concat name ".outer")))))))
+    		  (eval `(evil-textobj-tree-sitter-get-textobj ,(concat name ".outer")))))))
 
   (use-package god-mode
     :after evil
     :config
     (setq god-mod-alist
-  	'((nil . "C-")
+    	'((nil . "C-")
             ("m" . "M-")
             ("g" . "C-M-")))
-    (evil-define-key* 'normal 'global (kbd "SPC") #'god-execute-with-current-bindings)
+    (evil-define-key* '(normal motion) 'global (kbd "SPC") #'god-execute-with-current-bindings)
     (evil-define-key* 'normal magit-mode-map (kbd "SPC") #'god-execute-with-current-bindings)
     (evil-define-key* 'normal magit-section-mode-map (kbd "SPC") #'god-execute-with-current-bindings)
     (which-key-enable-god-mode-support))
