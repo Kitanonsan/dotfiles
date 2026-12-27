@@ -122,12 +122,12 @@
   (setq dired-listing-switches
   	"-l --almost-all --human-readable --group-directories-first --no-group")
   (setq dirvish-large-directory-threshold 20000)
-  (setq dirvish-preview-dispatchers '())
+  (setq dirvish-preview-dispatchers (remove 'epub dirvish-preview-dispatchers))
   (setq dirvish-attributes '(vc-state subtree-state git-msg file-modes file-time file-size))
   (setq dirvish-subtree-state-style 'nerd)
   (setq dirvish-subtree-prefix "  ")
   (setq dirvish-path-separators '(" ~" "  " " / "))
-  (setq dirvish-header-line-format '(:left (path " " vc-info) :right (freespace))))
+  (setq dirvish-header-line-format '(:left (path " " vc-info) :right nil)))
 
 (use-package diredfl
   :hook
