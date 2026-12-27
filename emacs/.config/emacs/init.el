@@ -94,7 +94,7 @@
   :init (doom-modeline-mode 1)
   :config
   (setq doom-modeline-icon t)
-  (setq doom-modeline-height 30)
+  (setq doom-modeline-height 28)
   (setq doom-modeline-buffer-file-name-style 'buffer-name)
   (setq doom-modeline-check 'full)
   (setq doom-modeline-project-name t))
@@ -126,7 +126,7 @@
   (setq dirvish-attributes '(vc-state subtree-state nerd-icons git-msg file-modes file-time file-size))
   (setq dirvish-subtree-state-style 'nerd)
   (setq dirvish-subtree-prefix "  ")
-  (setq dirvish-path-separators '(" ~" "  " " / "))
+  (setq dirvish-path-separators '(" ~" "  " "/"))
   (setq dirvish-header-line-format '(:left (path " " vc-info) :right nil)))
 
 (use-package diredfl
@@ -478,6 +478,8 @@
 
 (global-set-key (kbd "C-c N") 'ks-toggle-prog-mode-line-numbers)
 
+(ks-toggle-prog-mode-line-numbers)
+
 (use-package eglot
   :bind (("C-c E c" . eglot)
 	 :map eglot-mode-map
@@ -529,6 +531,10 @@
   (corfu-cycle t)
   (corfu-preselect 'prompt)
   (corfu-border-width 0))
+
+(use-package nerd-icons-corfu
+  :config
+  (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
 
 (use-package cape
   :bind ("C-c p" . cape-prefix-map)
