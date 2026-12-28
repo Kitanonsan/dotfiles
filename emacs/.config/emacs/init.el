@@ -59,15 +59,18 @@
 (defvar ks-default-variable-font-size 160)
 
 (defun ks-set-font-faces ()
-  (set-face-attribute 'default nil :family "Geist Mono" :height ks-default-font-size :weight 'regular)
-  (set-face-attribute 'fixed-pitch nil :family "Geist Mono" :height ks-default-font-size :weight 'regular)
+  (set-face-attribute 'default nil :family "Roboto Mono" :height ks-default-font-size :weight 'regular)
+  (set-face-attribute 'italic nil :foundry "*")
+  (set-face-attribute 'bold nil :foundry "*")
+  (set-face-attribute 'bold-italic nil :foundry "*")
+  (set-face-attribute 'fixed-pitch nil :family "Roboto Mono" :height ks-default-font-size :weight 'regular)
   (set-face-attribute 'variable-pitch nil :family "Inter" :height ks-default-variable-font-size :weight 'regular)
   (set-fontset-font t 'thai-iso8859-11 (font-spec :family "Sarabun" :height ks-default-variable-font-size :weight 'regular)))
 
 (if (daemonp)
     (add-hook 'server-after-make-frame-hook
-	      (lambda ()
-		(ks-set-font-faces)))
+  	      (lambda ()
+  		(ks-set-font-faces)))
   (ks-set-font-faces))
 
 (use-package nerd-icons)
@@ -96,8 +99,7 @@
   (setq doom-modeline-icon t)
   (setq doom-modeline-height 27)
   (setq doom-modeline-buffer-file-name-style 'buffer-name)
-  (setq doom-modeline-check 'full)
-  (setq doom-modeline-project-name t))
+  (setq doom-modeline-check 'full))
 
 (blink-cursor-mode -1)
 (delete-selection-mode 1)
