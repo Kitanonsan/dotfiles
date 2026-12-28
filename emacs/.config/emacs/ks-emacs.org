@@ -1010,13 +1010,6 @@
       (kbd "C-=") 'expreg-expand
       (kbd "C--") 'expreg-contract))
 
-  (use-package avy
-    :after evil
-    :config
-    (setq avy-all-windows nil)
-    (evil-define-key '(normal visual) 'global
-      (kbd "C-:") 'avy-goto-char-timer))
-
   (use-package evil-ghostel
     :after (ghostel evil)
     :hook (ghostel-mode . evil-ghostel-mode))
