@@ -7,7 +7,7 @@ wezterm.on('gui-startup', function(cmd)
   window:gui_window():maximize()
 end)
 
-config.font = wezterm.font 'IBM Plex Mono'
+config.font = wezterm.font 'Roboto Mono'
 config.font_size = 11
 
 config.color_scheme = 'iTerm2 Default'
