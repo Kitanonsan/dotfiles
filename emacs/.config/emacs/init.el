@@ -606,14 +606,14 @@
   (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
 
 (use-package cape
-  :bind ("C-c p" . cape-prefix-map)
+  :bind (("C-c p" . cape-prefix-map))
   :config
   (add-hook 'completion-at-point-functions #'cape-dabbrev)
   (add-hook 'completion-at-point-functions #'cape-file)
   (add-hook 'completion-at-point-functions #'cape-elisp-block))
 
 (use-package yasnippet
-  :bind ("C-c y" . yas-insert-snippet)
+  :bind (("C-c y" . yas-insert-snippet))
   :hook (prog-mode . yas-minor-mode)
   :config
   (yas-reload-all))
@@ -624,7 +624,7 @@
 (use-package apheleia
   :hook (eglot--managed-mode)
   :bind
-  (("C-c A" . apheleia-mode)
+  (("C-c F" . apheleia-mode)
    ("C-c f". apheleia-format-buffer))
   :config
   (setf (alist-get 'prettier-typescript apheleia-formatters)
@@ -640,7 +640,7 @@
 (use-package smartparens
   :hook (prog-mode)
   :bind
-  ("C-c S" . smartparens-mode)
+  (("C-c S" . smartparens-mode))
   :config
   (require 'smartparens-config)
   (setq sp-highlight-pair-overlay nil
