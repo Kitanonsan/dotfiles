@@ -430,12 +430,6 @@
 
 (add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
 
-(use-package diff-hl
-  :bind ("C-c D" . global-diff-hl-mode)
-  :config
-  (setq diff-hl-disable-on-remote t)
-  (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
-
 (defun ks-org-minor-mode-setup ()
   (variable-pitch-mode 1)
   (visual-line-mode 1)
@@ -548,8 +542,6 @@
           (display-line-numbers-mode (if enable-p 1 0)))))))
 
 (global-set-key (kbd "C-c N") 'ks-toggle-prog-mode-line-numbers)
-
-(ks-toggle-prog-mode-line-numbers)
 
 (use-package eglot
   :bind (("C-c E c" . eglot)

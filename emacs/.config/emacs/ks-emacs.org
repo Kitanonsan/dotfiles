@@ -603,16 +603,6 @@
   (add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
 
 #+end_src
-** Diff-hl
-#+begin_src emacs-lisp
-
-  (use-package diff-hl
-    :bind ("C-c D" . global-diff-hl-mode)
-    :config
-    (setq diff-hl-disable-on-remote t)
-    (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
-
-#+end_src
 * Org mode
 ** Org mode setup
 #+begin_src emacs-lisp
@@ -777,8 +767,6 @@
             (display-line-numbers-mode (if enable-p 1 0)))))))
 
   (global-set-key (kbd "C-c N") 'ks-toggle-prog-mode-line-numbers)
-
-  (ks-toggle-prog-mode-line-numbers)
 
 #+end_src
 ** Eglot
