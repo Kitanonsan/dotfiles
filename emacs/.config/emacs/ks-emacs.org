@@ -722,7 +722,7 @@
 #+end_src
 ** LSP-LTex+
 *Dependencies*
-- LTex+ Language Server https://ltex-plus.github.io/ltex-plus/
+- LTex+ Language Server https://github.com/ltex-plus/emacs-ltex-plus
 #+begin_src emacs-lisp
 
   (use-package lsp-ltex-plus
