@@ -367,6 +367,20 @@
   (setq which-key-use-C-h-commands nil)
   (which-key-mode 1))
 
+(use-package wgrep
+  :commands (wgrep-change-to-wgrep-mode))
+
+(use-package visual-replace
+  :config
+  (visual-replace-global-mode 1)
+  (setq visual-replace-display-total t)
+  (define-key visual-replace-mode-map (kbd "C-l")
+	      visual-replace-secondary-mode-map))
+
+(use-package expreg
+  :bind (("C-=" . expreg-expand)
+	 ("C--" . expreg-contract)))
+
 (defun ks-org-minor-mode-setup ()
   (variable-pitch-mode 1)
   (visual-line-mode 1)
@@ -625,7 +639,7 @@
 
 (use-package consult-ghostel
   :hook (after-init . consult-ghostel-mode)
-  :bind(:map ghostel-semi-char-mode-map
+  :bind (:map ghostel-semi-char-mode-map
 	     ("C-c h" . consult-ghostel-history)))
 
 (defun ks-terminal-buffer-setup ()
@@ -640,102 +654,3 @@
   (setq-local process-adaptive-read-buffering nil))
 
 (add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
-
-(use-package wgrep
-  :commands (wgrep-change-to-wgrep-mode))
-
-(use-package visual-replace
-  :config
-  (visual-replace-global-mode 1)
-  (setq visual-replace-display-total t)
-  (define-key visual-replace-mode-map (kbd "C-l")
-	      visual-replace-secondary-mode-map))
-
-(use-package undo-fu)
-
-(use-package goto-chg)
-
-(use-package evil
-  :init
-  (setq evil-want-integration t)
-  (setq evil-want-keybinding nil)
-  (setq evil-disable-insert-state-bindings t) 
-  (setq evil-undo-system 'undo-fu)
-  (setq evil-want-fine-undo t)
-  (setq evil-want-C-u-scroll t)
-  (setq evil-want-C-i-jump nil)
-  (setq evil-insert-state-cursor nil)
-  (setq evil-operator-state-cursor nil)
-  (setq evil-respect-visual-line-mode t) 
-  :config
-  (evil-mode 1)
-  (evil-define-key* 'normal 'global
-    (kbd "M-,") nil  		    
-    (kbd "M-.") nil
-    (kbd "M-?") nil))
-
-(use-package evil-collection
-  :after evil
-  :init
-  (setq evil-collection-key-blacklist '("SPC"))
-  :config
-  (evil-collection-init))
-
-(use-package evil-surround
-  :after evil
-  :config
-  (global-evil-surround-mode 1))
-
-(use-package evil-multiedit
-  :after evil
-  :config
-  (evil-define-key* '(normal visual) 'global
-    (kbd "M-d")   #'evil-multiedit-match-symbol-and-next
-    (kbd "M-D")   #'evil-multiedit-match-symbol-and-prev)
-  (evil-define-key* 'visual 'global
-    "R"           #'evil-multiedit-match-all
-    (kbd "C-M-d") #'evil-multiedit-restore)
-  (evil-ex-define-cmd "ie[dit]" 'evil-multiedit-ex-match)
-  (with-eval-after-load 'evil-multiedit
-    (evil-define-key* 'insert evil-multiedit-mode-map
-      (kbd "C-n") nil
-      (kbd "C-p") nil)))
-
-(use-package evil-textobj-tree-sitter
-  :after evil
-  :config
-  (dolist (thing '(("f" . "function")
-                   ("c" . "class")
-                   ("," . "parameter")
-                   ("?" . "conditional")
-                   ("=" . "assignment")
-                   ("l" . "loop")
-                   ("/" . "comment")))
-    (pcase-let* ((`(,key . ,name) thing))
-      (define-key evil-inner-text-objects-map key
-  		  (eval `(evil-textobj-tree-sitter-get-textobj ,(concat name ".inner"))))
-      (define-key evil-outer-text-objects-map key
-  		  (eval `(evil-textobj-tree-sitter-get-textobj ,(concat name ".outer")))))))
-
-(use-package god-mode
-  :after evil
-  :config
-  (setq god-mod-alist
-  	'((nil . "C-")
-          ("m" . "M-")
-          ("g" . "C-M-")))
-  (evil-define-key* '(normal motion) 'global (kbd "SPC") #'god-execute-with-current-bindings)
-  (evil-define-key* 'normal magit-mode-map (kbd "SPC") #'god-execute-with-current-bindings)
-  (evil-define-key* 'normal magit-section-mode-map (kbd "SPC") #'god-execute-with-current-bindings)
-  (which-key-enable-god-mode-support))
-
-(use-package expreg
-  :after evil
-  :config
-  (evil-define-key 'visual 'global
-    (kbd "C-=") 'expreg-expand
-    (kbd "C--") 'expreg-contract))
-
-(use-package evil-ghostel
-  :after (ghostel evil)
-  :hook (ghostel-mode . evil-ghostel-mode))
