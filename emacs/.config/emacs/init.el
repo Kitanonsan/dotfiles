@@ -236,7 +236,7 @@
 	eshell-scroll-to-bottom-on-input t))
 
 (use-package eshell
-  :bind (("C-c e" . eshell))
+  :bind ("C-c e" . eshell)
   :hook (eshell-first-time-mode . ks-eshell-setup)
   :config
   (defun ks-eshell-prompt-function ()
@@ -431,7 +431,7 @@
 (add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
 
 (use-package diff-hl
-  :bind (("C-c D" . global-diff-hl-mode))
+  :bind ("C-c D" . global-diff-hl-mode)
   :config
   (setq diff-hl-disable-on-remote t)
   (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
@@ -514,8 +514,8 @@
   (when (and (featurep 'ks-env) (boundp 'ks-thesaurus-api-key))
     (setq mw-thesaurus-api-key ks-thesaurus-api-key))
   :bind
-  ("C-c M" . mw-thesaurus-lookup)
-  ("C-c m" . mw-thesaurus-lookup-dwim))
+  (("C-c M" . mw-thesaurus-lookup)
+   ("C-c m" . mw-thesaurus-lookup-dwim)))
 
 (use-package jinx
   :bind (("C-c M-$" . jinx-mode)
@@ -583,7 +583,7 @@
 (use-package corfu
   :init
   (global-corfu-mode)
-  :hook ((eglot--managed-mode . (lambda () (setq-local corfu-auto t) (corfu-mode 1)))
+  :hook ((eglot-managed-mode . (lambda () (setq-local corfu-auto t) (corfu-mode 1)))
 	 (emacs-lisp-mode . (lambda () (setq-local corfu-auto t))))
   :config
   (add-hook 'corfu-mode-hook
@@ -605,14 +605,14 @@
   (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
 
 (use-package cape
-  :bind (("C-c p" . cape-prefix-map))
+  :bind ("C-c p" . cape-prefix-map)
   :config
   (add-hook 'completion-at-point-functions #'cape-dabbrev)
   (add-hook 'completion-at-point-functions #'cape-file)
   (add-hook 'completion-at-point-functions #'cape-elisp-block))
 
 (use-package yasnippet
-  :bind (("C-c y" . yas-insert-snippet))
+  :bind ("C-c y" . yas-insert-snippet)
   :hook (prog-mode . yas-minor-mode)
   :config
   (yas-reload-all))
@@ -621,7 +621,7 @@
   :after yasnippet)
 
 (use-package apheleia
-  :hook (eglot--managed-mode)
+  :hook (eglot-managed-mode . apheleia-mode)
   :bind
   (("C-c F" . apheleia-mode)
    ("C-c f". apheleia-format-buffer))
@@ -632,19 +632,31 @@
 	'("apheleia-npx" "prettier" "--stdin-filepath" filepath "--parser=json" "--use-tabs" "false" "--tab-width" "2")))
 
 (use-package rainbow-delimiters
-  :hook (prog-mode)
+  :hook (prog-mode . rainbow-delimiters-mode)
   :bind
   ("C-c R". rainbow-delimiters-mode))
 
 (use-package smartparens
-  :hook (prog-mode)
+  :hook (prog-mode . smartparens-mode)
   :bind
-  (("C-c S" . smartparens-mode))
+  (("C-c S" . smartparens-mode)
+   :map smartparens-mode-map
+   ("C-c s f" . sp-forward-sexp)
+   ("C-c s b" . sp-backward-sexp)
+   ("C-c s a" . sp-beginning-of-sexp)
+   ("C-c s e" . sp-end-of-sexp)
+   ("C-c s r" . sp-rewrap-sexp)
+   ("C-c s u" . sp-unwrap-sexp)
+   ("C-c s i" . sp-change-inner)
+   ("C-c s k" . sp-kill-sexp)
+   ("C-c s w" . sp-copy-sexp)
+   ("C-c s M-f" . sp-select-next-thing)
+   ("C-c s M-b" . sp-select-previous-thing))
   :config
   (require 'smartparens-config)
   (setq sp-highlight-pair-overlay nil
-	sp-highlight-wrap-overlay nil
-	sp-highlight-wrap-tag-overlay nil))
+        sp-highlight-wrap-overlay nil
+        sp-highlight-wrap-tag-overlay nil))
 
 (use-package evil-nerd-commenter
   :bind
