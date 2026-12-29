@@ -377,6 +377,13 @@
   (define-key visual-replace-mode-map (kbd "C-l")
 	      visual-replace-secondary-mode-map))
 
+(use-package multiple-cursors
+  :bind (("C-<" . mc/mark-previous-like-this)
+	 ("C->" . mc/mark-next-like-this)
+	 ("C-|" . mc/edit-lines)
+	 ("C-M-<" . mc/unmark-previous-like-this)
+	 ("C-M->". mc/unmark-next-like-this)))
+
 (use-package expreg
   :bind (("C-=" . expreg-expand)
 	 ("C--" . expreg-contract)))
@@ -387,12 +394,6 @@
 
 (use-package forge
   :after magit)
-
-(use-package diff-hl
-  :bind (("C-c D" . global-diff-hl-mode))
-  :config
-  (setq diff-hl-disable-on-remote t)
-  (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
 
 (use-package ghostel
   :hook ((eshell-load . ghostel-eshell-visual-command-mode)
@@ -430,6 +431,12 @@
   (setq-local process-adaptive-read-buffering nil))
 
 (add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
+
+(use-package diff-hl
+  :bind (("C-c D" . global-diff-hl-mode))
+  :config
+  (setq diff-hl-disable-on-remote t)
+  (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
 
 (defun ks-org-minor-mode-setup ()
   (variable-pitch-mode 1)
@@ -565,6 +572,8 @@
   (add-to-list 'eglot-ignored-server-capabilities :documentHighlightProvider)
   (add-to-list 'eglot-ignored-server-capabilities :semanticTokensProvider))
 
+(use-package dape)
+
 (use-package treesit-auto
   :custom
   (treesit-auto-install 'prompt)
@@ -572,8 +581,6 @@
   (setq treesit-font-lock-level 4)
   (treesit-auto-add-to-auto-mode-alist 'all)
   (global-treesit-auto-mode))
-
-(use-package dape)
 
 (use-package corfu
   :init

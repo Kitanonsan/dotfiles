@@ -144,7 +144,7 @@
     (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-operandi))))
 
 #+end_src
-** Mode Line
+** Mode line
 #+begin_src emacs-lisp
 
   (use-package doom-modeline
@@ -373,7 +373,7 @@
 
 
 #+end_src
-* Completion Framework
+* Completion framework
 ** Vertico
 #+begin_src emacs-lisp
 
@@ -530,6 +530,17 @@
   	      visual-replace-secondary-mode-map))
 
 #+end_src
+** Multiple cursors
+#+begin_src emacs-lisp
+
+  (use-package multiple-cursors
+    :bind (("C-<" . mc/mark-previous-like-this)
+  	 ("C->" . mc/mark-next-like-this)
+  	 ("C-|" . mc/edit-lines)
+  	 ("C-M-<" . mc/unmark-previous-like-this)
+  	 ("C-M->". mc/unmark-next-like-this)))
+
+#+end_src
 ** Expreg
 #+begin_src emacs-lisp
 
@@ -551,16 +562,6 @@
 
   (use-package forge
     :after magit)
-
-#+end_src
-** Diff-hl
-#+begin_src emacs-lisp
-
-  (use-package diff-hl
-    :bind (("C-c D" . global-diff-hl-mode))
-    :config
-    (setq diff-hl-disable-on-remote t)
-    (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
 
 #+end_src
 ** Ghostel
@@ -604,7 +605,17 @@
   (add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
 
 #+end_src
-* Org Mode
+** Diff-hl
+#+begin_src emacs-lisp
+
+  (use-package diff-hl
+    :bind (("C-c D" . global-diff-hl-mode))
+    :config
+    (setq diff-hl-disable-on-remote t)
+    (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
+
+#+end_src
+* Org mode
 ** Org mode setup
 #+begin_src emacs-lisp
 
@@ -797,6 +808,12 @@
     (add-to-list 'eglot-ignored-server-capabilities :semanticTokensProvider))
 
 #+end_src
+** Dape
+#+begin_src emacs-lisp
+
+  (use-package dape)
+
+#+end_src
 ** Treesit-auto
 #+begin_src emacs-lisp
 
@@ -807,12 +824,6 @@
     (setq treesit-font-lock-level 4)
     (treesit-auto-add-to-auto-mode-alist 'all)
     (global-treesit-auto-mode))
-
-#+end_src
-** Dape
-#+begin_src emacs-lisp
-
-  (use-package dape)
 
 #+end_src
 ** Corfu
