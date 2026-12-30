@@ -115,6 +115,13 @@
   (setq delete-by-moving-to-trash t)
   (put 'dired-find-alternate-file 'disabled nil))
 
+(use-package dired-subtree
+  :after dired
+  :bind (:map dired-mode-map
+	      ("<tab>" . dired-subtree-toggle)
+	      ("<backtab>" . dired-subtree-remove)
+	      ("C-<tab>" . dired-subtree-cycle)))
+
 (use-package nerd-icons-dired
   :after dired
   :hook
