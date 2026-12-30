@@ -9,6 +9,7 @@
   (setq inhibit-startup-message t)
   (setq warning-suppress-types '((defvaralias) (lexical-binding)))
   (setq warning-inhibit-types '((files missing-lexbind-cookie)))
+  (setq native-comp-async-report-warnings-errors nil)
 
   (setq frame-resize-pixelwise t)
   (setq frame-inhibit-implied-resize t)
