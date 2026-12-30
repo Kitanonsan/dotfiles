@@ -120,12 +120,16 @@
   :bind (:map dired-mode-map
 	      ("<tab>" . dired-subtree-toggle)
 	      ("<backtab>" . dired-subtree-remove)
-	      ("C-<tab>" . dired-subtree-cycle)))
+	      ("C-<tab>" . dired-subtree-cycle))
+  :config
+  (setq dired-subtree-line-prefix "  │ "))
 
 (use-package diredfl
   :after dired
   :hook
-  (dired-mode . diredfl-mode))
+  (dired-mode . diredfl-mode)
+  :config
+  (set-face-attribute 'diredfl-dir-name nil :bold t))
 
 (use-package dired-open
   :after dired
