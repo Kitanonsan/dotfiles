@@ -890,8 +890,8 @@
      ("C-c s i" . sp-change-inner)
      ("C-c s k" . sp-kill-sexp)
      ("C-c s w" . sp-copy-sexp)
-     ("C-c s M-f" . sp-select-next-thing)
-     ("C-c s M-b" . sp-select-previous-thing))
+     ("C-c s F" . sp-select-next-thing)
+     ("C-c s B" . sp-select-previous-thing))
     :config
     (require 'smartparens-config)
     (setq sp-highlight-pair-overlay nil
