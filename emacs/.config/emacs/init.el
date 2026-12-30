@@ -432,7 +432,9 @@
 
 (add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
 
-(use-package ready-player)
+(use-package ready-player
+  :config
+  (ready-player-mode 1))
 
 (use-package pdf-tools)
 

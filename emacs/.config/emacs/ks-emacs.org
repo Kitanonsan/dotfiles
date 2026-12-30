@@ -600,9 +600,12 @@
 ** Ready player
 *Dependencies*
 - FFmpeg https://ffmpeg.org/
+- FFmpegthumbnailer https://github.com/dirkvdb/ffmpegthumbnailer
 #+begin_src emacs-lisp
 
-  (use-package ready-player)
+  (use-package ready-player
+    :config
+    (ready-player-mode 1))
 
 #+end_src
 ** PDF tools
