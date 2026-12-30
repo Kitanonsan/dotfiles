@@ -108,41 +108,33 @@
 
 (setq default-input-method "thai-kesmanee")
 
-(setq delete-by-moving-to-trash t)
-(put 'dired-find-alternate-file 'disabled nil)
-(with-eval-after-load 'dired
-  (define-key dired-mode-map (kbd "C-+") #'dired-create-empty-file))
-
-(use-package dirvish
-  :init (dirvish-override-dired-mode)
-  :bind (:map dirvish-mode-map
-	      ("TAB" . dirvish-subtree-toggle)
-	      ("M-f" . dirvish-history-go-forward)
-	      ("M-b" . dirvish-history-go-backward))
+(use-package dired
+  :ensure nil
+  :bind (:map dired-mode-map
+	      ("C-+" . dired-create-empty-file))
   :config
-  (setq dired-listing-switches
-  	"-l --almost-all --human-readable --group-directories-first --no-group")
-  (setq dirvish-large-directory-threshold 20000)
-  (setq dirvish-preview-dispatchers (remove 'epub dirvish-preview-dispatchers))
-  (setq dirvish-attributes '(vc-state nerd-icons git-msg file-modes file-time file-size))
-  (setq dirvish-subtree-prefix "  ")
-  (setq dirvish-path-separators '(" ~" "  " "/"))
-  (setq dirvish-header-line-format '(:left (path " " vc-info) :right nil)))
+  (setq dired-listing-switches "-l --almost-all --human-readable --group-directories-first --no-group")
+  (setq delete-by-moving-to-trash t)
+  (put 'dired-find-alternate-file 'disabled nil))
 
 (use-package diredfl
+  :after dired
   :hook
   ((dired-mode . diredfl-mode)
    (dirvish-directory-view-mode . diredfl-mode)))
 
 (use-package dired-open
+  :after dired
   :bind (:map dired-mode-map
-	      ("C-<return>" . dired-open-xdg)))
+  	      ("C-<return>" . dired-open-xdg)))
 
 (use-package dired-open-with
+  :after dired
   :bind (:map dired-mode-map
-	      ("C-S-<return>" . dired-open-with)))
+  	      ("C-S-<return>" . dired-open-with)))
 
 (use-package ibuffer
+  :ensure nil
   :bind
   ("C-x C-b" . ibuffer)
   :hook
@@ -205,6 +197,7 @@
 			(mode . term-mode)))))))
 
 (use-package nerd-icons-ibuffer
+  :after ibuffer
   :hook (ibuffer-mode . nerd-icons-ibuffer-mode))
 
 (setq trusted-content '("~/Projects/"
@@ -232,6 +225,7 @@
 	eshell-scroll-to-bottom-on-input t))
 
 (use-package eshell
+  :ensure nil
   :bind ("C-c e" . eshell)
   :hook (eshell-first-time-mode . ks-eshell-setup)
   :config
@@ -355,6 +349,7 @@
   ([remap describe-key] . helpful-key))
 
 (use-package which-key
+  :ensure nil
   :config
   (setq which-key-idle-delay 0.5)
   (setq which-key-idle-secondary-delay 0.2)
@@ -464,14 +459,14 @@
   (setq org-log-into-drawer t))
 
 (use-package org-superstar
-  :after (org)
+  :after org
   :hook (org-mode . org-superstar-mode)
   :config
   (setq org-superstar-headline-bullets-list '("◉" "•" "◦" "‣" "·"))
   (setq org-superstar-cycle-headline-bullets -2))
 
 (use-package visual-fill-column
-  :after (org)
+  :after org
   :config
   (defun ks-visual-fill ()
     (setq visual-fill-column-width 110
