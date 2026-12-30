@@ -395,7 +395,8 @@
 
 (use-package diff-hl
   :hook (magit-post-refresh . diff-hl-magit-post-refresh)
-  :bind ("C-c D" . global-diff-hl-mode))
+  :bind (("C-c D g" . global-diff-hl-mode)
+	 ("C-c D d" . diff-hl-dired-mode)))
 
 (use-package ghostel
   :hook ((eshell-load . ghostel-eshell-visual-command-mode)
