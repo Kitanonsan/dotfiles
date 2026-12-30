@@ -122,6 +122,10 @@
 	      ("<backtab>" . dired-subtree-remove)
 	      ("C-<tab>" . dired-subtree-cycle)))
 
+(use-package dired-video-thumbnail
+  :config
+  (setq dired-video-thumbnail-video-player nil))
+
 (use-package diredfl
   :after dired
   :hook
