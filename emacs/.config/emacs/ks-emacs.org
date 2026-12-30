@@ -268,6 +268,9 @@
   	   ("Image" (mode . image-mode))
   	   ("PDF" (mode . pdf-view-mode))
   	   ("Ready Player" (mode . ready-player-major-mode))
+  	   ("Archive" (or
+  		       (mode . tar-mode)
+  		       (mode . archive-mode)))
   	   ("Directory" (mode . dired-mode))
   	   ("Grep" (mode . grep-mode))
   	   ("Embark Collect" (mode . embark-collect-mode))
