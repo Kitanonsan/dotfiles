@@ -108,7 +108,7 @@
   :bind (:map dired-mode-map
 	      ("C-+" . dired-create-empty-file))
   :config
-  (setq dired-listing-switches "-l --almost-all --human-readable --group-directories-first --no-group")
+  (setq dired-listing-switches "-alv --group-directories-first --time-style=long-iso")
   (setq delete-by-moving-to-trash t)
   (put 'dired-find-alternate-file 'disabled nil))
 
