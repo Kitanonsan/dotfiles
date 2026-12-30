@@ -117,6 +117,11 @@
   (setq delete-by-moving-to-trash t)
   (put 'dired-find-alternate-file 'disabled nil))
 
+(use-package nerd-icons-dired
+  :after dired
+  :hook
+  (dired-mode . nerd-icons-dired-mode))
+
 (use-package diredfl
   :after dired
   :hook
