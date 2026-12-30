@@ -394,17 +394,7 @@
 
 (use-package diff-hl
   :hook (magit-post-refresh . diff-hl-magit-post-refresh)
-  :bind (("C-c D g" . global-diff-hl-mode)
-         ("C-c D d" . ks-toggle-diff-hl-dired))
-  :config
-  (defun ks-toggle-diff-hl-dired ()
-    (interactive)
-    (let ((enable-p (not (memq 'diff-hl-dired-mode dired-mode-hook))))
-      (if enable-p
-          (add-hook 'dired-mode-hook #'diff-hl-dired-mode)
-        (remove-hook 'dired-mode-hook #'diff-hl-dired-mode)))))
-
-(ks-toggle-diff-hl-dired)
+  :bind ("C-c D" . global-diff-hl-mode))
 
 (use-package ghostel
   :hook ((eshell-load . ghostel-eshell-visual-command-mode)
