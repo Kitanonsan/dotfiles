@@ -585,10 +585,6 @@
   (corfu-preselect 'prompt)
   (corfu-border-width 0))
 
-(use-package nerd-icons-corfu
-  :config
-  (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
-
 (use-package cape
   :bind ("C-c p" . cape-prefix-map)
   :config
