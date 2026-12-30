@@ -385,9 +385,18 @@
   (magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1))
 
 (use-package diff-hl
-  :bind ("C-c D" . global-diff-hl-mode)
+  :hook (magit-post-refresh . diff-hl-magit-post-refresh)
+  :bind (("C-c D g" . global-diff-hl-mode)
+         ("C-c D d" . ks-toggle-diff-hl-dired))
   :config
-  (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
+  (defun ks-toggle-diff-hl-dired ()
+    (interactive)
+    (let ((enable-p (not (memq 'diff-hl-dired-mode dired-mode-hook))))
+      (if enable-p
+          (add-hook 'dired-mode-hook #'diff-hl-dired-mode)
+        (remove-hook 'dired-mode-hook #'diff-hl-dired-mode)))))
+
+(ks-toggle-diff-hl-dired)
 
 (use-package ghostel
   :hook ((eshell-load . ghostel-eshell-visual-command-mode)
@@ -525,8 +534,7 @@
 
 (use-package markdown-mode)
 
-(defun ks-toggle-prog-mode-line-numbers ()
-  "Toggle display-line-numbers-mode in prog-mode"
+(defun ks-toggle-prog-display-line-numbers ()
   (interactive)
   (let ((enable-p (not (memq 'display-line-numbers-mode prog-mode-hook))))
     (if enable-p
@@ -537,7 +545,7 @@
 	(when (derived-mode-p 'prog-mode)
           (display-line-numbers-mode (if enable-p 1 0)))))))
 
-(global-set-key (kbd "C-c N") 'ks-toggle-prog-mode-line-numbers)
+(global-set-key (kbd "C-c N") 'ks-toggle-prog-display-line-numbers)
 
 (use-package eglot
   :bind (("C-c E c" . eglot)
