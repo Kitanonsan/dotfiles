@@ -93,13 +93,7 @@
 (when (daemonp)
   (add-hook 'server-after-make-frame-hook (lambda () (enable-theme 'modus-operandi))))
 
-(use-package doom-modeline
-  :init (doom-modeline-mode 1)
-  :config
-  (setq doom-modeline-icon t)
-  (setq doom-modeline-height 27)
-  (setq doom-modeline-buffer-file-name-style 'buffer-name)
-  (setq doom-modeline-check 'full))
+
 
 (blink-cursor-mode -1)
 (delete-selection-mode 1)

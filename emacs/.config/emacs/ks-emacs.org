@@ -147,13 +147,7 @@
 ** Mode line
 #+begin_src emacs-lisp
 
-  (use-package doom-modeline
-    :init (doom-modeline-mode 1)
-    :config
-    (setq doom-modeline-icon t)
-    (setq doom-modeline-height 27)
-    (setq doom-modeline-buffer-file-name-style 'buffer-name)
-    (setq doom-modeline-check 'full))
+
 
 #+end_src
 ** Global minor modes
