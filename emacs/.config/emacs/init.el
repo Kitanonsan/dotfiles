@@ -181,6 +181,8 @@
 			(mode . markdown-mode)
 			(mode . markdown-ts-mode)))
 	   ("Text" (mode . text-mode))
+	   ("PDF" (mode . pdf-view-mode))
+	   ("Ready Player" (mode . ready-player-major-mode))
 	   ("Directories" (mode . dired-mode))
 	   ("Grep" (mode . grep-mode))
 	   ("Embark Collect" (mode . embark-collect-mode))
@@ -434,6 +436,7 @@
 
 (use-package ready-player
   :config
+  (setq ready-player-autoplay nil)
   (ready-player-mode 1))
 
 (use-package pdf-tools
