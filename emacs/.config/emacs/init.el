@@ -137,6 +137,11 @@
   :bind (:map dired-mode-map
   	      ("C-S-<return>" . dired-open-with)))
 
+(use-package dired-preview
+  :after dired
+  :bind (:map dired-mode-map
+	      (")" . dired-preview-mode)))
+
 (use-package ibuffer
   :ensure nil
   :bind
