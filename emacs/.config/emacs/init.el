@@ -190,9 +190,10 @@
 			(mode . markdown-mode)
 			(mode . markdown-ts-mode)))
 	   ("Text" (mode . text-mode))
+	   ("Image" (mode . image-mode))
 	   ("PDF" (mode . pdf-view-mode))
 	   ("Ready Player" (mode . ready-player-major-mode))
-	   ("Directories" (mode . dired-mode))
+	   ("Directory" (mode . dired-mode))
 	   ("Grep" (mode . grep-mode))
 	   ("Embark Collect" (mode . embark-collect-mode))
 	   ("Magit" (or
