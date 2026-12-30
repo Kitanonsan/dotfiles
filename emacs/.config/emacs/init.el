@@ -98,6 +98,9 @@
 (blink-cursor-mode -1)
 (delete-selection-mode 1)
 
+(setq global-auto-revert-non-file-buffers t)
+(global-auto-revert-mode 1)
+
 
 
 (setq default-input-method "thai-kesmanee")
