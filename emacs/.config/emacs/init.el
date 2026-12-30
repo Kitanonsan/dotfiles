@@ -436,7 +436,9 @@
   :config
   (ready-player-mode 1))
 
-(use-package pdf-tools)
+(use-package pdf-tools
+  :config
+  (pdf-tools-install t))
 
 (defun ks-org-minor-mode-setup ()
   (variable-pitch-mode 1)

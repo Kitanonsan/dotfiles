@@ -611,7 +611,9 @@
 ** PDF tools
 #+begin_src emacs-lisp
 
-  (use-package pdf-tools)
+  (use-package pdf-tools
+    :config
+    (pdf-tools-install t))
 
 #+end_src
 * Org mode
