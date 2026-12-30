@@ -130,8 +130,7 @@
 (use-package diredfl
   :after dired
   :hook
-  ((dired-mode . diredfl-mode)
-   (dirvish-directory-view-mode . diredfl-mode)))
+  (dired-mode . diredfl-mode))
 
 (use-package dired-open
   :after dired
