@@ -541,6 +541,15 @@
     (magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1))
 
 #+end_src
+** Diff-hl
+#+begin_src emacs-lisp
+
+  (use-package diff-hl
+    :bind ("C-c D" . global-diff-hl-mode)
+    :config
+    (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
+
+#+end_src
 ** Ghostel
 #+begin_src emacs-lisp
 

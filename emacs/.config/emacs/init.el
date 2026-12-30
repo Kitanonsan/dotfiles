@@ -384,6 +384,11 @@
   :custom
   (magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1))
 
+(use-package diff-hl
+  :bind ("C-c D" . global-diff-hl-mode)
+  :config
+  (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
+
 (use-package ghostel
   :hook ((eshell-load . ghostel-eshell-visual-command-mode)
 	 (after-init . ghostel-compile-global-mode)
