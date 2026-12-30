@@ -174,8 +174,6 @@
 #+end_src
 * Built-in
 ** Dired
-*Dependencies*
-- FFmpeg https://ffmpeg.org/
 #+begin_src emacs-lisp
 
   (use-package dired
@@ -194,10 +192,6 @@
   	      ("<tab>" . dired-subtree-toggle)
   	      ("<backtab>" . dired-subtree-remove)
   	      ("C-<tab>" . dired-subtree-cycle)))
-
-  (use-package dired-video-thumbnail
-    :config
-    (setq dired-video-thumbnail-video-player nil))
 
   (use-package diredfl
     :after dired
@@ -601,6 +595,20 @@
     (setq-local process-adaptive-read-buffering nil))
 
   (add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
+
+#+end_src
+** Ready player
+*Dependencies*
+- FFmpeg https://ffmpeg.org/
+#+begin_src emacs-lisp
+
+  (use-package ready-player)
+
+#+end_src
+** PDF tools
+#+begin_src emacs-lisp
+
+  (use-package pdf-tools)
 
 #+end_src
 * Org mode

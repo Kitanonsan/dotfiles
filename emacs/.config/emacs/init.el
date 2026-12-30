@@ -122,10 +122,6 @@
 	      ("<backtab>" . dired-subtree-remove)
 	      ("C-<tab>" . dired-subtree-cycle)))
 
-(use-package dired-video-thumbnail
-  :config
-  (setq dired-video-thumbnail-video-player nil))
-
 (use-package diredfl
   :after dired
   :hook
@@ -435,6 +431,10 @@
   (setq-local process-adaptive-read-buffering nil))
 
 (add-hook 'ghostel-mode-hook 'ks-terminal-buffer-setup)
+
+(use-package ready-player)
+
+(use-package pdf-tools)
 
 (defun ks-org-minor-mode-setup ()
   (variable-pitch-mode 1)
