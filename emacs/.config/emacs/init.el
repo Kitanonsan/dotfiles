@@ -122,11 +122,6 @@
 	      ("<backtab>" . dired-subtree-remove)
 	      ("C-<tab>" . dired-subtree-cycle)))
 
-(use-package nerd-icons-dired
-  :after dired
-  :hook
-  (dired-mode . nerd-icons-dired-mode))
-
 (use-package diredfl
   :after dired
   :hook
@@ -204,10 +199,6 @@
 	   ("Terminal" (or
 			(mode . ghostel-mode)
 			(mode . term-mode)))))))
-
-(use-package nerd-icons-ibuffer
-  :after ibuffer
-  :hook (ibuffer-mode . nerd-icons-ibuffer-mode))
 
 (setq trusted-content '("~/Projects/"
 			"~/Study/"))
