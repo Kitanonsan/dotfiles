@@ -110,6 +110,7 @@
 
 (use-package dired
   :ensure nil
+  :hook (dired-mode . hl-line-mode)
   :bind (:map dired-mode-map
 	      ("C-+" . dired-create-empty-file))
   :config
