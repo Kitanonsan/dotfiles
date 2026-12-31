@@ -334,9 +334,9 @@
   ("C-." . embark-act)
   :config
   (add-to-list 'display-buffer-alist
-	       '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
-		 nil
-		 (window-parameters (mode-line-format . none))))
+	             '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
+		             nil
+		             (window-parameters (mode-line-format . none))))
   (setq prefix-help-command #'embark-prefix-help-command)
   (setq enable-recursive-minibuffers t)
   (setq embark-indicators
