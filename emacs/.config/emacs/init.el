@@ -3,10 +3,10 @@
 (require 'package)
 
 (setq package-archives '(("elpa" . "https://elpa.gnu.org/packages/")
-			 ("elpa-devel" . "https://elpa.gnu.org/devel/")
-			 ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-			 ("melpa" . "https://melpa.org/packages/")
-			 ("org" . "https://orgmode.org/elpa/")))
+                         ("elpa-devel" . "https://elpa.gnu.org/devel/")
+                         ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+                         ("melpa" . "https://melpa.org/packages/")
+                         ("org" . "https://orgmode.org/elpa/")))
 
 (setq package-archive-priorities '(("melpa" . 3)
                                    ("elpa" . 2)
