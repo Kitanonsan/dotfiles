@@ -145,14 +145,14 @@
     :config
     (setq modus-themes-mixed-fonts t)
     (setq modus-themes-common-palette-overrides
-  	'((bg-line-number-inactive unspecified)
-  	  (bg-line-number-active unspecified)
-  	  (border-mode-line-active unspecified)
-  	  (border-mode-line-inactive unspecified)
-  	  (cursor fg-main)
-  	  (fringe unspecified)
-  	  (fg-region unspecified)
-  	  (bg-tab-other bg-tab-bar))))
+  	      '((bg-line-number-inactive unspecified)
+  	        (bg-line-number-active unspecified)
+  	        (border-mode-line-active unspecified)
+  	        (border-mode-line-inactive unspecified)
+  	        (cursor fg-main)
+  	        (fringe unspecified)
+  	        (fg-region unspecified)
+  	        (bg-tab-other bg-tab-bar))))
 
   (load-theme 'modus-operandi t)
 
