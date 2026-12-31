@@ -146,67 +146,67 @@
   :config
   (setq ibuffer-show-empty-filter-groups nil)
   (setq ibuffer-saved-filter-groups
-	'(("Main"
-	   ("C/C++" (or
-		     (mode . c-mode)
+	      '(("Main"
+	         ("C/C++" (or
+		                 (mode . c-mode)
                      (mode . c-ts-mode)
-		     (mode . c++-mode)
-		     (mode . c++-ts-mode)
-		     (mode . c-or-c++-mode)
-		     (mode . c-or-c++-ts-mode)))
-	   ("Bash" (or
-		    (mode . sh-mode)
-		    (mode . bash-ts-mode)))
-	   ("Emacs Lisp" (mode . emacs-lisp-mode))
-	   ("TypeScript" (or
-			  (mode . typescript-mode)
-			  (mode . typescript-tsx-mode)
-			  (mode . typescript-ts-mode)
-			  (mode . tsx-ts-mode)))
-	   ("JavaScript" (or
-			  (mode . js-mode)
-			  (mode . js-ts-mode)))
-	   ("CSS" (or
-		   (mode . css-mode)
-		   (mode . css-ts-mode)))
-	   ("JSON" (or
-		    (mode . js-json-mode)
-		    (mode . json-ts-mode)))
-	   ("Config" (or
-		      (mode . conf-mode)
-		      (mode . conf-unix-mode)))
-	   ("Org" (mode . org-mode))
-	   ("Markdown" (or
-			(mode . markdown-mode)
-			(mode . markdown-ts-mode)))
-	   ("Text" (mode . text-mode))
-	   ("Image" (mode . image-mode))
-	   ("PDF" (mode . pdf-view-mode))
-	   ("Ready Player" (mode . ready-player-major-mode))
-	   ("Archive" (or
-		       (mode . tar-mode)
-		       (mode . archive-mode)))
-	   ("Directory" (mode . dired-mode))
-	   ("Grep" (mode . grep-mode))
-	   ("Embark Collect" (mode . embark-collect-mode))
-	   ("Magit" (or
+		                 (mode . c++-mode)
+		                 (mode . c++-ts-mode)
+		                 (mode . c-or-c++-mode)
+		                 (mode . c-or-c++-ts-mode)))
+	         ("Bash" (or
+		                (mode . sh-mode)
+		                (mode . bash-ts-mode)))
+	         ("Emacs Lisp" (mode . emacs-lisp-mode))
+	         ("TypeScript" (or
+			                    (mode . typescript-mode)
+			                    (mode . typescript-tsx-mode)
+			                    (mode . typescript-ts-mode)
+			                    (mode . tsx-ts-mode)))
+	         ("JavaScript" (or
+			                    (mode . js-mode)
+			                    (mode . js-ts-mode)))
+	         ("CSS" (or
+		               (mode . css-mode)
+		               (mode . css-ts-mode)))
+	         ("JSON" (or
+		                (mode . js-json-mode)
+		                (mode . json-ts-mode)))
+	         ("Config" (or
+		                  (mode . conf-mode)
+		                  (mode . conf-unix-mode)))
+	         ("Org" (mode . org-mode))
+	         ("Markdown" (or
+			                  (mode . markdown-mode)
+			                  (mode . markdown-ts-mode)))
+	         ("Text" (mode . text-mode))
+	         ("Image" (mode . image-mode))
+	         ("PDF" (mode . pdf-view-mode))
+	         ("Ready Player" (mode . ready-player-major-mode))
+	         ("Archive" (or
+		                   (mode . tar-mode)
+		                   (mode . archive-mode)))
+	         ("Dired" (mode . dired-mode))
+	         ("Grep" (mode . grep-mode))
+	         ("Embark Collect" (mode . embark-collect-mode))
+	         ("Magit" (or
                      (mode . magit-blame-mode)
                      (mode . magit-cherry-mode)
                      (mode . magit-diff-mode)
                      (mode . magit-log-mode)
-		     (mode . magit-process-mode)
-		     (mode . magit-revision-mode)
-		     (mode . magit-status-mode)))
-	   ("Eshell" (mode . eshell-mode))
-	   ("Shell" (or
-		     (mode . shell-mode)
-		     (mode . shell-command-mode)))
-	   ("Terminal" (or
-			(mode . ghostel-mode)
-			(mode . term-mode)))))))
+		                 (mode . magit-process-mode)
+		                 (mode . magit-revision-mode)
+		                 (mode . magit-status-mode)))
+	         ("Eshell" (mode . eshell-mode))
+	         ("Shell" (or
+		                 (mode . shell-mode)
+		                 (mode . shell-command-mode)))
+	         ("Terminal" (or
+			                  (mode . ghostel-mode)
+			                  (mode . term-mode)))))))
 
 (setq trusted-content '("~/Projects/"
-			"~/Study/"))
+                        "~/Study/"))
 (setq project-mode-line t)
 
 (eval-after-load 'grep
