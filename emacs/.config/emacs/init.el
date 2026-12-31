@@ -51,6 +51,17 @@
 (setq auto-save-file-name-transforms `((".*" ,(expand-file-name "emacs-temp-files/auto-save-files/" user-emacs-directory) t)))
 (setq lock-file-name-transforms `((".*" ,(expand-file-name "emacs-temp-files/lock-files/" user-emacs-directory) t)))
 
+(blink-cursor-mode -1)
+(delete-selection-mode 1)
+
+(setq global-auto-revert-non-file-buffers t)
+(global-auto-revert-mode 1)
+
+(repeat-mode 1)
+
+(setq-default indent-tabs-mode nil)
+(setq-default tab-width 2)
+
 (let ((env-file (expand-file-name "ks-env.el" user-emacs-directory)))
   (when (file-exists-p env-file)
     (load env-file)))
@@ -95,12 +106,6 @@
 
 
 
-(blink-cursor-mode -1)
-(delete-selection-mode 1)
-
-(setq global-auto-revert-non-file-buffers t)
-(global-auto-revert-mode 1)
-
 
 
 (setq default-input-method "thai-kesmanee")
@@ -114,15 +119,6 @@
   (setq dired-listing-switches "-alv --group-directories-first --time-style=long-iso")
   (setq delete-by-moving-to-trash t)
   (put 'dired-find-alternate-file 'disabled nil))
-
-(use-package dired-subtree
-  :after dired
-  :bind (:map dired-mode-map
-	      ("<tab>" . dired-subtree-toggle)
-	      ("<backtab>" . dired-subtree-remove)
-	      ("C-<tab>" . dired-subtree-cycle))
-  :config
-  (setq dired-subtree-line-prefix "  │ "))
 
 (use-package diredfl
   :after dired

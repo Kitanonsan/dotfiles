@@ -87,6 +87,21 @@
   (setq lock-file-name-transforms `((".*" ,(expand-file-name "emacs-temp-files/lock-files/" user-emacs-directory) t)))
 
 #+end_src
+** Core settings
+#+begin_src emacs-lisp
+
+  (blink-cursor-mode -1)
+  (delete-selection-mode 1)
+
+  (setq global-auto-revert-non-file-buffers t)
+  (global-auto-revert-mode 1)
+
+  (repeat-mode 1)
+
+  (setq-default indent-tabs-mode nil)
+  (setq-default tab-width 2)
+
+#+end_src
 ** Environment variables
 #+begin_src emacs-lisp
 
@@ -151,16 +166,6 @@
 
 
 #+end_src
-** Global minor modes
-#+begin_src emacs-lisp
-
-  (blink-cursor-mode -1)
-  (delete-selection-mode 1)
-
-  (setq global-auto-revert-non-file-buffers t)
-  (global-auto-revert-mode 1)
-
-#+end_src
 ** Custom keybindings
 #+begin_src emacs-lisp
 
@@ -186,15 +191,6 @@
     (setq dired-listing-switches "-alv --group-directories-first --time-style=long-iso")
     (setq delete-by-moving-to-trash t)
     (put 'dired-find-alternate-file 'disabled nil))
-
-  (use-package dired-subtree
-    :after dired
-    :bind (:map dired-mode-map
-  	      ("<tab>" . dired-subtree-toggle)
-  	      ("<backtab>" . dired-subtree-remove)
-  	      ("C-<tab>" . dired-subtree-cycle))
-    :config
-    (setq dired-subtree-line-prefix "  │ "))
 
   (use-package diredfl
     :after dired
