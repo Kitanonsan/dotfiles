@@ -340,9 +340,9 @@
   (setq prefix-help-command #'embark-prefix-help-command)
   (setq enable-recursive-minibuffers t)
   (setq embark-indicators
-	'(embark-minimal-indicator
-	  embark-highlight-indicator
-	  embark-isearch-highlight-indicator)))
+        '(embark-minimal-indicator
+          embark-highlight-indicator
+          embark-isearch-highlight-indicator)))
 
 (use-package embark-consult)
 
@@ -373,14 +373,14 @@
 
 (use-package multiple-cursors
   :bind (("C-<" . mc/mark-previous-like-this)
-	 ("C->" . mc/mark-next-like-this)
-	 ("C-|" . mc/edit-lines)
-	 ("C-M-<" . mc/unmark-previous-like-this)
-	 ("C-M->". mc/unmark-next-like-this)))
+	       ("C->" . mc/mark-next-like-this)
+	       ("C-|" . mc/edit-lines)
+	       ("C-M-<" . mc/unmark-previous-like-this)
+	       ("C-M->". mc/unmark-next-like-this)))
 
 (use-package expreg
   :bind (("C-=" . expreg-expand)
-	 ("C--" . expreg-contract)))
+	       ("C--" . expreg-contract)))
 
 (use-package magit
   :custom
@@ -389,19 +389,19 @@
 (use-package diff-hl
   :hook (magit-post-refresh . diff-hl-magit-post-refresh)
   :bind (("C-c D g" . global-diff-hl-mode)
-	 ("C-c D d" . diff-hl-dired-mode)))
+	       ("C-c D d" . diff-hl-dired-mode)))
 
 (use-package ghostel
   :hook ((eshell-load . ghostel-eshell-visual-command-mode)
-	 (after-init . ghostel-compile-global-mode)
-	 (after-init . ghostel-shell-command-global-mode)
-	 (after-init . ghostel-comint-global-mode))
+	       (after-init . ghostel-compile-global-mode)
+	       (after-init . ghostel-shell-command-global-mode)
+	       (after-init . ghostel-comint-global-mode))
   :bind (("C-c t" . ghostel)
- 	 :map ghostel-semi-char-mode-map
- 	 ("C-k"  . ghostel-send-C-k-and-kill)
- 	 :map project-prefix-map
- 	 ("t" . ghostel-project)
- 	 ("T" . ghostel-project-list-buffers))
+ 	       :map ghostel-semi-char-mode-map
+ 	       ("C-k"  . ghostel-send-C-k-and-kill)
+ 	       :map project-prefix-map
+ 	       ("t" . ghostel-project)
+ 	       ("T" . ghostel-project-list-buffers))
   :config
   (make-directory (expand-file-name "ghostel-module/" user-emacs-directory) t)
   (setq ghostel-module-directory (expand-file-name "ghostel-module/" user-emacs-directory))
@@ -413,7 +413,7 @@
 (use-package consult-ghostel
   :hook (after-init . consult-ghostel-mode)
   :bind (:map ghostel-semi-char-mode-map
-	      ("C-c h" . consult-ghostel-history)))
+	            ("C-c h" . consult-ghostel-history)))
 
 (defun ks-terminal-buffer-setup ()
   (setq-local truncate-lines t)
@@ -445,7 +445,7 @@
 
 (defun ks-org-headline-height-setup ()
   (dolist (face '((org-document-title . 2.0)
-		  (org-level-1 . 1.7)
+		              (org-level-1 . 1.7)
                   (org-level-2 . 1.4)
                   (org-level-3 . 1.3)
                   (org-level-4 . 1.2)
@@ -489,7 +489,7 @@
   :config
   (defun ks-visual-fill ()
     (setq visual-fill-column-width 110
-	  visual-fill-column-center-text t)
+	        visual-fill-column-center-text t)
     (setq-local split-width-threshold 110)
     (visual-fill-column-mode 1))
   :hook (org-mode . ks-visual-fill))
@@ -641,8 +641,8 @@
    ("C-c s e" . sp-end-of-sexp)
    ("C-c s r" . sp-rewrap-sexp)
    ("C-c s u" . sp-unwrap-sexp)
-   ("C-c s c" . sp-change-enclosing)
-   ("C-c s i" . sp-change-inner)
+   ("C-c s i" . sp-change-enclosing)
+   ("C-c s I" . sp-change-inner)
    ("C-c s k" . sp-kill-sexp)
    ("C-c s w" . sp-copy-sexp)
    ("C-c s F" . sp-select-next-thing)
