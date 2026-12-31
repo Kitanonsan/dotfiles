@@ -89,14 +89,14 @@
   :config
   (setq modus-themes-mixed-fonts t)
   (setq modus-themes-common-palette-overrides
-	      '((bg-line-number-inactive unspecified)
-	        (bg-line-number-active unspecified)
-	        (border-mode-line-active unspecified)
-	        (border-mode-line-inactive unspecified)
-	        (cursor fg-main)
-	        (fringe unspecified)
-	        (fg-region unspecified)
-	        (bg-tab-other bg-tab-bar))))
+        '((bg-line-number-inactive unspecified)
+          (bg-line-number-active unspecified)
+          (border-mode-line-active unspecified)
+          (border-mode-line-inactive unspecified)
+          (cursor fg-main)
+          (fringe unspecified)
+          (fg-region unspecified)
+          (bg-tab-other bg-tab-bar))))
 
 (load-theme 'modus-operandi t)
 
@@ -113,7 +113,7 @@
   :ensure nil
   :hook (dired-mode . hl-line-mode)
   :bind (:map dired-mode-map
-	      ("C-+" . dired-create-empty-file))
+              ("C-+" . dired-create-empty-file))
   :config
   (setq dired-listing-switches "-alv --group-directories-first --time-style=long-iso")
   (setq delete-by-moving-to-trash t)
@@ -129,12 +129,12 @@
 (use-package dired-open
   :after dired
   :bind (:map dired-mode-map
-  	      ("C-<return>" . dired-open-xdg)))
+              ("C-<return>" . dired-open-xdg)))
 
 (use-package dired-preview
   :after dired
   :bind (:map dired-mode-map
-	      (")" . dired-preview-mode)))
+              (")" . dired-preview-mode)))
 
 (use-package ibuffer
   :ensure nil
@@ -369,7 +369,7 @@
   (visual-replace-global-mode 1)
   (setq visual-replace-display-total t)
   (define-key visual-replace-mode-map (kbd "C-l")
-	      visual-replace-secondary-mode-map))
+              visual-replace-secondary-mode-map))
 
 (use-package multiple-cursors
   :bind (("C-<" . mc/mark-previous-like-this)
@@ -520,8 +520,8 @@
 
 (use-package jinx
   :bind (("C-c M-$" . jinx-mode)
-	 ("M-$" . jinx-correct)
-	 ("C-M-$" . jinx-languages)))
+         ("M-$" . jinx-correct)
+         ("C-M-$" . jinx-languages)))
 
 (use-package lsp-ltex-plus
   :bind
@@ -544,18 +544,18 @@
       (remove-hook 'prog-mode-hook 'display-line-numbers-mode))
     (dolist (buffer (buffer-list))
       (with-current-buffer buffer
-	(when (derived-mode-p 'prog-mode)
+	      (when (derived-mode-p 'prog-mode)
           (display-line-numbers-mode (if enable-p 1 0)))))))
 
 (global-set-key (kbd "C-c N") 'ks-toggle-prog-display-line-numbers)
 
 (use-package eglot
   :bind (("C-c E c" . eglot)
-	 :map eglot-mode-map
-	 ("C-c E a" . eglot-code-actions)
-	 ("C-c E r" . eglot-rename)
-	 ("C-c E R" . eglot-reconnect)
-	 ("C-c E l" . eglot-list-connections))
+	       :map eglot-mode-map
+	       ("C-c E a" . eglot-code-actions)
+	       ("C-c E r" . eglot-rename)
+	       ("C-c E R" . eglot-reconnect)
+	       ("C-c E l" . eglot-list-connections))
   :config
   (setq eglot-autoshutdown t)
   (setq eglot-sync-connect nil)
@@ -582,13 +582,13 @@
   :init
   (global-corfu-mode)
   :hook ((eglot-managed-mode . (lambda () (setq-local corfu-auto t) (corfu-mode 1)))
-	 (emacs-lisp-mode . (lambda () (setq-local corfu-auto t))))
+	       (emacs-lisp-mode . (lambda () (setq-local corfu-auto t))))
   :config
   (add-hook 'corfu-mode-hook
             (lambda ()
               (setq-local completion-styles '(basic)
-			  completion-category-overrides nil
-			  completion-category-defaults nil)))
+			                    completion-category-overrides nil
+			                    completion-category-defaults nil)))
   :custom
   (corfu-auto-delay 0.2)
   (corfu-auto-prefix 3)
@@ -621,9 +621,9 @@
    ("C-c f". apheleia-format-buffer))
   :config
   (setf (alist-get 'prettier-typescript apheleia-formatters)
-	'("apheleia-npx" "prettier" "--stdin-filepath" filepath "--parser=typescript" "--use-tabs" "false" "--tab-width" "2"))
+	      '("apheleia-npx" "prettier" "--stdin-filepath" filepath "--parser=typescript" "--use-tabs" "false" "--tab-width" "2"))
   (setf (alist-get 'prettier-json apheleia-formatters)
-	'("apheleia-npx" "prettier" "--stdin-filepath" filepath "--parser=json" "--use-tabs" "false" "--tab-width" "2")))
+	      '("apheleia-npx" "prettier" "--stdin-filepath" filepath "--parser=json" "--use-tabs" "false" "--tab-width" "2")))
 
 (use-package rainbow-delimiters
   :hook (prog-mode . rainbow-delimiters-mode)
