@@ -51,7 +51,6 @@
 (setq auto-save-file-name-transforms `((".*" ,(expand-file-name "emacs-temp-files/auto-save-files/" user-emacs-directory) t)))
 (setq lock-file-name-transforms `((".*" ,(expand-file-name "emacs-temp-files/lock-files/" user-emacs-directory) t)))
 
-(blink-cursor-mode -1)
 (delete-selection-mode 1)
 
 (setq global-auto-revert-non-file-buffers t)

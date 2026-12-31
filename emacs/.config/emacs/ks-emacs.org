@@ -20,6 +20,7 @@
   (tool-bar-mode -1)
   (menu-bar-mode -1)
   (scroll-bar-mode -1)
+  (blink-cursor-mode -1)
 
   (when (eq system-type 'gnu/linux)
     (setq read-process-output-max (* 1024 1024)))
@@ -90,7 +91,6 @@
 ** Core settings
 #+begin_src emacs-lisp
 
-  (blink-cursor-mode -1)
   (delete-selection-mode 1)
 
   (setq global-auto-revert-non-file-buffers t)
