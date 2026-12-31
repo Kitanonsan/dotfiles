@@ -9,8 +9,8 @@
 			 ("org" . "https://orgmode.org/elpa/")))
 
 (setq package-archive-priorities '(("melpa" . 3)
-				   ("elpa" . 2)
-				   ("nongnu" . 1)))
+                                   ("elpa" . 2)
+                                   ("nongnu" . 1)))
 
 (package-initialize)
 (unless package-archive-contents
