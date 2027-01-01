@@ -75,12 +75,14 @@
   (set-face-attribute 'bold-italic nil :foundry "*")
   (set-face-attribute 'fixed-pitch nil :family "Roboto Mono" :height ks-default-font-size :weight 'regular)
   (set-face-attribute 'variable-pitch nil :family "Inter" :height ks-default-variable-font-size :weight 'regular)
-  (set-fontset-font t 'thai-iso8859-11 (font-spec :family "Sarabun" :height ks-default-variable-font-size :weight 'regular)))
+  (set-fontset-font t 'unicode (font-spec :family "JuliaMono") nil)
+  (set-fontset-font t 'thai-iso8859-11 (font-spec :family "Sarabun") nil)
+  (set-fontset-font t '(#xe000 . #xffdd) (font-spec :family "RobotoMono Nerd Font") nil))
 
 (if (daemonp)
     (add-hook 'server-after-make-frame-hook
-  	      (lambda ()
-  		(ks-set-font-faces)))
+              (lambda ()
+                (ks-set-font-faces)))
   (ks-set-font-faces))
 
 (use-package nerd-icons)
