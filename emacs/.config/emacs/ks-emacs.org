@@ -92,11 +92,10 @@
 #+begin_src emacs-lisp
 
   (delete-selection-mode 1)
+  (repeat-mode 1)
 
   (setq global-auto-revert-non-file-buffers t)
   (global-auto-revert-mode 1)
-
-  (repeat-mode 1)
 
   (setq-default indent-tabs-mode nil)
   (setq-default tab-width 2)
@@ -348,6 +347,18 @@
     (setq eshell-prompt-function 'ks-eshell-prompt-function))
 
 #+end_src
+** Which key
+#+begin_src emacs-lisp
+
+  (use-package which-key
+    :ensure nil
+    :config
+    (setq which-key-idle-delay 0.5)
+    (setq which-key-idle-secondary-delay 0.2)
+    (setq which-key-use-C-h-commands nil)
+    (which-key-mode 1))
+
+#+end_src
 ** Windmove
 #+begin_src emacs-lisp
 
@@ -488,18 +499,6 @@
     ([remap describe-variable] . helpful-variable)
     ([remap describe-command] . helpful-command)
     ([remap describe-key] . helpful-key))
-
-#+end_src
-** Which key
-#+begin_src emacs-lisp
-
-  (use-package which-key
-    :ensure nil
-    :config
-    (setq which-key-idle-delay 0.5)
-    (setq which-key-idle-secondary-delay 0.2)
-    (setq which-key-use-C-h-commands nil)
-    (which-key-mode 1))
 
 #+end_src
 * Utilities

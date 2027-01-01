@@ -52,11 +52,10 @@
 (setq lock-file-name-transforms `((".*" ,(expand-file-name "emacs-temp-files/lock-files/" user-emacs-directory) t)))
 
 (delete-selection-mode 1)
+(repeat-mode 1)
 
 (setq global-auto-revert-non-file-buffers t)
 (global-auto-revert-mode 1)
-
-(repeat-mode 1)
 
 (setq-default indent-tabs-mode nil)
 (setq-default tab-width 2)
@@ -249,6 +248,14 @@
       (propertize (concat user at system semicolon directory git-branch prompt (propertize " " 'face `(:weight regular))) 'read-only t)))
   (setq eshell-prompt-function 'ks-eshell-prompt-function))
 
+(use-package which-key
+  :ensure nil
+  :config
+  (setq which-key-idle-delay 0.5)
+  (setq which-key-idle-secondary-delay 0.2)
+  (setq which-key-use-C-h-commands nil)
+  (which-key-mode 1))
+
 (use-package windmove
   :ensure nil
   :config
@@ -354,14 +361,6 @@
   ([remap describe-variable] . helpful-variable)
   ([remap describe-command] . helpful-command)
   ([remap describe-key] . helpful-key))
-
-(use-package which-key
-  :ensure nil
-  :config
-  (setq which-key-idle-delay 0.5)
-  (setq which-key-idle-secondary-delay 0.2)
-  (setq which-key-use-C-h-commands nil)
-  (which-key-mode 1))
 
 (use-package wgrep
   :commands (wgrep-change-to-wgrep-mode))
