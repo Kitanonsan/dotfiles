@@ -531,6 +531,12 @@
   	       ("C-M->". mc/unmark-next-like-this)))
 
 #+end_src
+** Iedit
+#+begin_src emacs-lisp
+
+  (use-package iedit)
+
+#+end_src
 ** Expreg
 #+begin_src emacs-lisp
 

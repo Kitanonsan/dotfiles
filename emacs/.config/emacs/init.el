@@ -379,6 +379,8 @@
 	       ("C-M-<" . mc/unmark-previous-like-this)
 	       ("C-M->". mc/unmark-next-like-this)))
 
+(use-package iedit)
+
 (use-package expreg
   :bind (("C-=" . expreg-expand)
 	       ("C--" . expreg-contract)))
