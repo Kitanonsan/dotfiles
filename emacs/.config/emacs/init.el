@@ -619,8 +619,7 @@
 (use-package apheleia
   :hook (eglot-managed-mode . apheleia-mode)
   :bind
-  (("C-c F" . apheleia-mode)
-   ("C-c f". apheleia-format-buffer))
+  ("C-c f". apheleia-format-buffer)
   :config
   (setf (alist-get 'prettier-typescript apheleia-formatters)
 	      '("apheleia-npx" "prettier" "--stdin-filepath" filepath "--parser=typescript" "--use-tabs" "false" "--tab-width" "2"))
@@ -628,27 +627,25 @@
 	      '("apheleia-npx" "prettier" "--stdin-filepath" filepath "--parser=json" "--use-tabs" "false" "--tab-width" "2")))
 
 (use-package rainbow-delimiters
-  :hook (prog-mode . rainbow-delimiters-mode)
-  :bind
-  ("C-c R". rainbow-delimiters-mode))
+  :hook (prog-mode . rainbow-delimiters-mode))
 
 (use-package smartparens
-  :hook (prog-mode . smartparens-mode)
+  :init
+  (smartparens-global-mode)
   :bind
-  (("C-c S" . smartparens-mode)
-   :map smartparens-mode-map
-   ("C-c s f" . sp-forward-sexp)
-   ("C-c s b" . sp-backward-sexp)
-   ("C-c s a" . sp-beginning-of-sexp)
-   ("C-c s e" . sp-end-of-sexp)
-   ("C-c s r" . sp-rewrap-sexp)
-   ("C-c s u" . sp-unwrap-sexp)
-   ("C-c s i" . sp-change-enclosing)
-   ("C-c s I" . sp-change-inner)
-   ("C-c s k" . sp-kill-sexp)
-   ("C-c s w" . sp-copy-sexp)
-   ("C-c s F" . sp-select-next-thing)
-   ("C-c s B" . sp-select-previous-thing))
+  (:map smartparens-mode-map
+   ("C-: f" . sp-forward-sexp)
+   ("C-: b" . sp-backward-sexp)
+   ("C-: a" . sp-beginning-of-sexp)
+   ("C-: e" . sp-end-of-sexp)
+   ("C-: r" . sp-rewrap-sexp)
+   ("C-: u" . sp-unwrap-sexp)
+   ("C-: i" . sp-change-enclosing)
+   ("C-: I" . sp-change-inner)
+   ("C-: k" . sp-kill-sexp)
+   ("C-: w" . sp-copy-sexp)
+   ("C-: F" . sp-select-next-thing)
+   ("C-: B" . sp-select-previous-thing))
   :config
   (require 'smartparens-config)
   (setq sp-highlight-pair-overlay nil
