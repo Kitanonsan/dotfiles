@@ -154,7 +154,7 @@
 (use-package dired-preview
   :after dired
   :bind (:map dired-mode-map
-              (")" . dired-preview-mode)))
+              ("V" . dired-preview-mode)))
 
 (use-package ibuffer
   :ensure nil
