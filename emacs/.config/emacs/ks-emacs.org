@@ -91,15 +91,14 @@
 ** Core settings
 #+begin_src emacs-lisp
 
-  (electric-pair-mode 1)
-  (delete-selection-mode 1)
-  (repeat-mode 1)
-
-  (setq global-auto-revert-non-file-buffers t)
-  (global-auto-revert-mode 1)
-
   (setq-default indent-tabs-mode nil)
   (setq-default tab-width 2)
+
+  (setq global-auto-revert-non-file-buffers t)
+
+  (delete-selection-mode 1)
+  (repeat-mode 1)
+  (global-auto-revert-mode 1)
 
 #+end_src
 ** Environment variables
@@ -803,7 +802,10 @@
 ** Prog mode
 #+begin_src emacs-lisp
 
-  (add-hook 'prog-mode-hook 'display-line-numbers-mode)
+  (defun ks-prog-minor-mode-setup ()
+    (display-line-numbers-mode 1)
+    (electric-pair-local-mode 1))
+  (add-hook 'prog-mode-hook #'ks-prog-minor-mode-setup)
 
 #+end_src
 ** Eglot
@@ -916,6 +918,13 @@
 
   (use-package rainbow-delimiters
     :hook (prog-mode . rainbow-delimiters-mode))
+
+#+end_src
+** Surround
+#+begin_src emacs-lisp
+
+  (use-package surround
+    :bind-keymap ("C-c s" . surround-keymap))
 
 #+end_src
 ** Evil-nerd-commenter

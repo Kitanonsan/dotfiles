@@ -51,15 +51,14 @@
 (setq auto-save-file-name-transforms `((".*" ,(expand-file-name "emacs-temp-files/auto-save-files/" user-emacs-directory) t)))
 (setq lock-file-name-transforms `((".*" ,(expand-file-name "emacs-temp-files/lock-files/" user-emacs-directory) t)))
 
-(electric-pair-mode 1)
-(delete-selection-mode 1)
-(repeat-mode 1)
-
-(setq global-auto-revert-non-file-buffers t)
-(global-auto-revert-mode 1)
-
 (setq-default indent-tabs-mode nil)
 (setq-default tab-width 2)
+
+(setq global-auto-revert-non-file-buffers t)
+
+(delete-selection-mode 1)
+(repeat-mode 1)
+(global-auto-revert-mode 1)
 
 (let ((env-file (expand-file-name "ks-env.el" user-emacs-directory)))
   (when (file-exists-p env-file)
@@ -572,7 +571,10 @@
 
 (use-package markdown-mode)
 
-(add-hook 'prog-mode-hook 'display-line-numbers-mode)
+(defun ks-prog-minor-mode-setup ()
+  (display-line-numbers-mode 1)
+  (electric-pair-local-mode 1))
+(add-hook 'prog-mode-hook #'ks-prog-minor-mode-setup)
 
 (use-package eglot
   :bind (("C-c E c" . eglot)
@@ -651,6 +653,9 @@
 
 (use-package rainbow-delimiters
   :hook (prog-mode . rainbow-delimiters-mode))
+
+(use-package surround
+  :bind-keymap ("C-c s" . surround-keymap))
 
 (use-package evil-nerd-commenter
   :bind
