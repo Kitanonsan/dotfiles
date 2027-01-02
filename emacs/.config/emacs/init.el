@@ -664,10 +664,10 @@
   (smartparens-global-mode)
   :bind
   (:map smartparens-mode-map
-        ("M-S a" . sp-beginning-of-sexp)
-        ("M-S e" . sp-end-of-sexp)
-        ("M-S r" . sp-rewrap-sexp)
-        ("M-S u" . sp-unwrap-sexp)
+        ("C-M-a" . sp-beginning-of-sexp)
+        ("C-M-e" . sp-end-of-sexp)
+        ("C-c r" . sp-rewrap-sexp)
+        ("C-c u" . sp-unwrap-sexp)
         ("M-i" . sp-change-enclosing)
         ("M-I" . sp-change-inner)
         ("C-<right>" . sp-forward-slurp-sexp)
