@@ -51,6 +51,7 @@
 (setq auto-save-file-name-transforms `((".*" ,(expand-file-name "emacs-temp-files/auto-save-files/" user-emacs-directory) t)))
 (setq lock-file-name-transforms `((".*" ,(expand-file-name "emacs-temp-files/lock-files/" user-emacs-directory) t)))
 
+(electric-pair-mode 1)
 (delete-selection-mode 1)
 (repeat-mode 1)
 
@@ -409,8 +410,6 @@
 	       ("C-M-<" . mc/unmark-previous-like-this)
 	       ("C-M->". mc/unmark-next-like-this)))
 
-(use-package iedit)
-
 (use-package expreg
   :bind (("C-=" . expreg-expand)
 	       ("C--" . expreg-contract)))
@@ -568,18 +567,7 @@
 
 (use-package markdown-mode)
 
-(defun ks-toggle-prog-display-line-numbers ()
-  (interactive)
-  (let ((enable-p (not (memq 'display-line-numbers-mode prog-mode-hook))))
-    (if enable-p
-        (add-hook 'prog-mode-hook 'display-line-numbers-mode)
-      (remove-hook 'prog-mode-hook 'display-line-numbers-mode))
-    (dolist (buffer (buffer-list))
-      (with-current-buffer buffer
-	      (when (derived-mode-p 'prog-mode)
-          (display-line-numbers-mode (if enable-p 1 0)))))))
-
-(global-set-key (kbd "C-c N") 'ks-toggle-prog-display-line-numbers)
+(add-hook 'prog-mode-hook 'display-line-numbers-mode)
 
 (use-package eglot
   :bind (("C-c E c" . eglot)
@@ -658,27 +646,6 @@
 
 (use-package rainbow-delimiters
   :hook (prog-mode . rainbow-delimiters-mode))
-
-(use-package smartparens
-  :init
-  (smartparens-global-mode)
-  :bind
-  (:map smartparens-mode-map
-        ("C-M-a" . sp-beginning-of-sexp)
-        ("C-M-e" . sp-end-of-sexp)
-        ("C-c r" . sp-rewrap-sexp)
-        ("C-c u" . sp-unwrap-sexp)
-        ("M-i" . sp-change-enclosing)
-        ("M-I" . sp-change-inner)
-        ("C-<right>" . sp-forward-slurp-sexp)
-        ("C-<left>" . sp-forward-barf-sexp)
-        ("C-M-<left>" . sp-backward-slurp-sexp)
-        ("C-M-<right>" . sp-backward-barf-sexp))
-  :config
-  (require 'smartparens-config)
-  (setq sp-highlight-pair-overlay nil
-        sp-highlight-wrap-overlay nil
-        sp-highlight-wrap-tag-overlay nil))
 
 (use-package evil-nerd-commenter
   :bind

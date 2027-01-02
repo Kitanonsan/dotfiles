@@ -91,6 +91,7 @@
 ** Core settings
 #+begin_src emacs-lisp
 
+  (electric-pair-mode 1)
   (delete-selection-mode 1)
   (repeat-mode 1)
 
@@ -561,12 +562,6 @@
   	       ("C-M->". mc/unmark-next-like-this)))
 
 #+end_src
-** Iedit
-#+begin_src emacs-lisp
-
-  (use-package iedit)
-
-#+end_src
 ** Expreg
 #+begin_src emacs-lisp
 
@@ -803,18 +798,7 @@
 ** Prog mode
 #+begin_src emacs-lisp
 
-  (defun ks-toggle-prog-display-line-numbers ()
-    (interactive)
-    (let ((enable-p (not (memq 'display-line-numbers-mode prog-mode-hook))))
-      (if enable-p
-          (add-hook 'prog-mode-hook 'display-line-numbers-mode)
-        (remove-hook 'prog-mode-hook 'display-line-numbers-mode))
-      (dolist (buffer (buffer-list))
-        (with-current-buffer buffer
-  	      (when (derived-mode-p 'prog-mode)
-            (display-line-numbers-mode (if enable-p 1 0)))))))
-
-  (global-set-key (kbd "C-c N") 'ks-toggle-prog-display-line-numbers)
+  (add-hook 'prog-mode-hook 'display-line-numbers-mode)
 
 #+end_src
 ** Eglot
@@ -927,31 +911,6 @@
 
   (use-package rainbow-delimiters
     :hook (prog-mode . rainbow-delimiters-mode))
-
-#+end_src
-** Smartparens
-#+begin_src emacs-lisp
-
-  (use-package smartparens
-    :init
-    (smartparens-global-mode)
-    :bind
-    (:map smartparens-mode-map
-          ("C-M-a" . sp-beginning-of-sexp)
-          ("C-M-e" . sp-end-of-sexp)
-          ("C-c r" . sp-rewrap-sexp)
-          ("C-c u" . sp-unwrap-sexp)
-          ("M-i" . sp-change-enclosing)
-          ("M-I" . sp-change-inner)
-          ("C-<right>" . sp-forward-slurp-sexp)
-          ("C-<left>" . sp-forward-barf-sexp)
-          ("C-M-<left>" . sp-backward-slurp-sexp)
-          ("C-M-<right>" . sp-backward-barf-sexp))
-    :config
-    (require 'smartparens-config)
-    (setq sp-highlight-pair-overlay nil
-          sp-highlight-wrap-overlay nil
-          sp-highlight-wrap-tag-overlay nil))
 
 #+end_src
 ** Evil-nerd-commenter
