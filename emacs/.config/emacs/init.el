@@ -321,7 +321,7 @@
    ("C-x r b" . consult-bookmark)
    ("C-x p b" . consult-project-buffer)
    ("M-#" . consult-register-load)
-   ("M-'" . consult-register-store)
+   ("M-\"" . consult-register-store)
    ("C-M-#" . consult-register)
    ("M-y" . consult-yank-pop)
    ("M-g e" . consult-compile-error)
@@ -655,7 +655,7 @@
   :hook (prog-mode . rainbow-delimiters-mode))
 
 (use-package surround
-  :bind-keymap ("C-c s" . surround-keymap))
+  :bind-keymap ("M-'" . surround-keymap))
 
 (use-package evil-nerd-commenter
   :bind
