@@ -114,7 +114,7 @@
                 mode-line-window-dedicated
                 mode-line-frame-identification
                 mode-line-buffer-identification
-                "  "
+                " "
                 mode-line-position
                 mode-line-format-right-align
                 " "
@@ -122,8 +122,7 @@
                 (vc-mode vc-mode)
                 " "
                 mode-line-modes
-                mode-line-misc-info
-                " "))
+                mode-line-misc-info))
 
 
 
