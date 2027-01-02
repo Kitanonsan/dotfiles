@@ -312,7 +312,7 @@
   :bind 
   (("C-c h" . consult-history)
    ("C-c i" . consult-info)
-   ("C-h M-m" . consult-man)
+   ("C-h M" . consult-man)
    ([remap Info-search] . consult-info)
    ("C-x M-:" . consult-complex-command)
    ("C-x b" . consult-buffer)
