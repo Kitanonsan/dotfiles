@@ -96,8 +96,7 @@
           (border-mode-line-inactive unspecified)
           (cursor fg-main)
           (fringe unspecified)
-          (fg-region unspecified)
-          (bg-tab-other bg-tab-bar))))
+          (fg-region unspecified))))
 
 (load-theme 'modus-operandi t)
 
@@ -248,10 +247,6 @@
 (setq tab-bar-close-button-show nil)
 (setq tab-bar-new-button-show nil)
 (setq tab-bar-show 1)
-
-(use-package vim-tab-bar
-  :init
-  (vim-tab-bar-mode 1))
 
 (setq ediff-split-window-function 'split-window-horizontally
       ediff-window-setup-function 'ediff-setup-windows-plain)
