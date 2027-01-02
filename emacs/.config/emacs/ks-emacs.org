@@ -938,18 +938,16 @@
     (smartparens-global-mode)
     :bind
     (:map smartparens-mode-map
-     ("C-: f" . sp-forward-sexp)
-     ("C-: b" . sp-backward-sexp)
-     ("C-: a" . sp-beginning-of-sexp)
-     ("C-: e" . sp-end-of-sexp)
-     ("C-: r" . sp-rewrap-sexp)
-     ("C-: u" . sp-unwrap-sexp)
-     ("C-: i" . sp-change-enclosing)
-     ("C-: I" . sp-change-inner)
-     ("C-: k" . sp-kill-sexp)
-     ("C-: w" . sp-copy-sexp)
-     ("C-: F" . sp-select-next-thing)
-     ("C-: B" . sp-select-previous-thing))
+          ("M-S a" . sp-beginning-of-sexp)
+          ("M-S e" . sp-end-of-sexp)
+          ("M-S r" . sp-rewrap-sexp)
+          ("M-S u" . sp-unwrap-sexp)
+          ("M-i" . sp-change-enclosing)
+          ("M-I" . sp-change-inner)
+          ("C-<right>" . sp-forward-slurp-sexp)
+          ("C-<left>" . sp-forward-barf-sexp)
+          ("C-M-<left>" . sp-backward-slurp-sexp)
+          ("C-M-<right>" . sp-backward-barf-sexp))
     :config
     (require 'smartparens-config)
     (setq sp-highlight-pair-overlay nil
