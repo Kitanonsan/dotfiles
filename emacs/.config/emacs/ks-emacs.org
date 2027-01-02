@@ -228,7 +228,20 @@
   (use-package dired-preview
     :after dired
     :bind (:map dired-mode-map
-                ("V" . dired-preview-mode)))
+                ("V" . dired-preview-mode))
+    :config
+    (setq dired-preview-max-size (* (expt 2 20) 10))
+    (setq dired-preview-ignored-extensions
+          (concat "\\."
+                  "\\(gz\\|"
+                  "zst\\|"
+                  "tar\\|"
+                  "xz\\|"
+                  "rar\\|"
+                  "zip\\|"
+                  "iso\\|"
+                  "epub"
+                  "\\)")))
 
 #+end_src
 ** IBuffer
