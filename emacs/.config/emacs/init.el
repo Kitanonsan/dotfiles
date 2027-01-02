@@ -250,6 +250,10 @@
 (setq tab-bar-new-button-show nil)
 (setq tab-bar-show 1)
 
+(use-package vim-tab-bar
+  :init
+  (vim-tab-bar-mode 1))
+
 (setq ediff-split-window-function 'split-window-horizontally
       ediff-window-setup-function 'ediff-setup-windows-plain)
 
@@ -408,7 +412,8 @@
 	       ("C->" . mc/mark-next-like-this)
 	       ("C-|" . mc/edit-lines)
 	       ("C-M-<" . mc/unmark-previous-like-this)
-	       ("C-M->". mc/unmark-next-like-this)))
+	       ("C-M->". mc/unmark-next-like-this)
+         ("C-:" . mc/mark-all-like-this)))
 
 (use-package expreg
   :bind (("C-=" . expreg-expand)
