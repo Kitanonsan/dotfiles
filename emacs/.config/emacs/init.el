@@ -267,6 +267,7 @@
 
 (use-package eshell
   :ensure nil
+  :bind ("C-c e" . eshell)
   :hook (eshell-first-time-mode . ks-eshell-setup)
   :config
   (defun ks-eshell-prompt-function ()
@@ -494,6 +495,7 @@
 
 (use-package org
   :commands (org-agenda)
+  :bind ("C-c a" . org-agenda)
   :config
   (setq org-hide-emphasis-markers t)
   (setq org-hide-leading-stars t)
